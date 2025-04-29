@@ -1,0 +1,47 @@
+/* src/styles/global.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+/* src/styles/global.css */
+
+/* Hide scrollbar for Chrome, Edge, Safari */
+/* Custom scrollbar */
+/* Custom Scrollbar - Pure CSS */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background-color: #f3f4f6; /* bg-muted */
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background-color: rgba(59, 130, 246, 0.5); /* bg-primary/50 */
+  border-radius: 9999px; /* rounded-full */
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background-color: #3b82f6; /* bg-primary */
+}
+* {
+  scrollbar-width: auto;
+  scrollbar-color: #3b82f6 #f3f4f6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.fab {
+  font-size: 1.2rem;
+}
