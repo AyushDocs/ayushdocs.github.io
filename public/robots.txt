@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: ayushdocs.github.io/ProfileWebsite/sitemap.xml

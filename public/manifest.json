@@ -1,0 +1,23 @@
+{
+	"name": "Ayush Dubey - Full Stack Developer",
+	"short_name": "AyushDev",
+	"description": "Portfolio of Ayush Dubey, showcasing full-stack development projects and skills.",
+	"start_url": "/ProfileWebsite/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#0d47a1",
+	"orientation": "portrait",
+	"scope": "/ProfileWebsite/",
+	"icons": [
+		{
+			"src": "/ProfileWebsite/icons/icon-192x192.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "/ProfileWebsite/icons/icon-512x512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		}
+	]
+}
