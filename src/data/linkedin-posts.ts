@@ -8,6 +8,8 @@
 // To add a post: copy the post URL and its text, then add an entry.
 // `activityId` is the long number near the end of the URL, `href` is the
 // full post URL, and `text` is the post text shown on the card.
+// Only add posts that are actually yours: an earlier entry was removed
+// after it turned out to belong to a different person with the same name.
 export interface LinkedInPost {
   activityId: string;
   href: string;
@@ -16,10 +18,4 @@ export interface LinkedInPost {
 
 export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/ayushdocs';
 
-export const linkedinPosts: LinkedInPost[] = [
-  {
-    activityId: '7477259656868986880',
-    href: 'https://www.linkedin.com/posts/ayush-dubey~9997_hiii-there-actively-participated-in-multiple-activity-7477259656868986880-XLw-',
-    text: 'Hiii there!! Actively participated in multiple hackathons organized by prestigious IITs, including IIT Hyderabad, IIT Kanpur, IIT Jodhpur and other prestigious institutes, where I collaborated on solving real-world problems, strengthened my problem-solving abilities, and gained hands-on experience in teamwork and innovation. ⛷️',
-  },
-];
+export const linkedinPosts: LinkedInPost[] = [];

@@ -58,14 +58,15 @@ const structuredData = [
     badge="Open to Summer 2027 SWE internships"
     tagline="Chandigarh, India · PEC '28"
     actions={[
-      { variant: 'primary', text: 'View projects', href: '#projects', icon: 'tabler:arrow-down' },
       {
+        variant: 'primary',
         text: 'Download resume',
         href: getAsset('/AyushDubey.pdf'),
         target: '_blank',
         download: 'AyushDubey.pdf',
         icon: 'tabler:download',
       },
+      { text: 'View projects', href: '#projects', icon: 'tabler:arrow-down' },
     ]}
   >
     <Fragment slot="title">Ayush Dubey</Fragment>
@@ -85,9 +86,9 @@ const structuredData = [
     id="stats"
     stats={[
       { title: 'CGPA at PEC (CSE)', amount: '8.78', icon: 'tabler:school' },
+      { title: 'Build time cut at RohIndia', amount: '52%', icon: 'tabler:trending-up' },
       { title: 'REST API endpoints built', amount: '~100', icon: 'tabler:code' },
-      { title: 'LeetCode problems solved (C++)', amount: '~350', icon: 'tabler:cpu' },
-      { title: 'Public GitHub repositories', amount: '86', icon: 'tabler:brand-github' },
+      { title: 'JUnit tests in AeroSQL', amount: '107', icon: 'tabler:list-check' },
     ]}
   />
 
@@ -138,7 +139,7 @@ const structuredData = [
         date: 'Aug 2025 – Aug 2026',
         title: `Backend Engineering Intern, <a href="https://rohindia.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">RohIndia</a>, Chandigarh`,
         description:
-          'Cut build time by 52% (3m17s to 1m35s) and deployment downtime by 18% by redesigning the CI/CD pipeline in GitHub Actions. Built ~100 REST API endpoints across 15–20 products.',
+          'Cut build time by 52% (3m17s to 1m35s) and deployment downtime by 18% by redesigning the CI/CD pipeline in GitHub Actions. Built ~100 REST API endpoints across 15–20 products. On-site in Chandigarh; remote Jun–Jul 2026.',
         icon: 'tabler:briefcase',
       },
       {
@@ -231,7 +232,7 @@ const structuredData = [
     }}
   />
 
-  <LinkedInPosts id="linkedin" tagline="Posts" title="On LinkedIn" subtitle="Selected posts from my LinkedIn." />
+  <LinkedInPosts id="linkedin" tagline="Posts" title="On LinkedIn" subtitle="Find my posts on LinkedIn." />
 
   <ContributionGraph
     id="contributions"
@@ -317,8 +318,8 @@ const structuredData = [
   >
     <Fragment slot="title">Open to Summer 2027 SWE internships</Fragment>
     <Fragment slot="subtitle">
-      Backend, systems or distributed-systems roles, or just talk shop about databases, Redis internals and Layer-2
-      payments. The fastest way to reach me is email.
+      Available Jun–Aug 2027 for backend and systems internships, remote or hybrid, based in Chandigarh (IST). The
+      fastest way to reach me is email.
     </Fragment>
   </CallToAction>
 
