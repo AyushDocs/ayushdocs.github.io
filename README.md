@@ -19,6 +19,6 @@ npm run check   # astro check + ESLint + Prettier
 - Site identity, SEO and the (disabled) blog live in `src/config.yaml`.
 - Header/footer links and socials live in `src/navigation.ts`.
 - Homepage content lives in `src/pages/index.astro`; resume PDF is
-  `public/resume.pdf`.
+  `public/AyushDubey.pdf`.
 
 © Ayush Dubey

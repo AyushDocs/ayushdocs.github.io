@@ -8,7 +8,7 @@ export const headerData = {
     { text: 'Skills', href: getPermalink('/#skills') },
     { text: 'Contact', href: getPermalink('/contact') },
   ],
-  actions: [{ text: 'Resume', href: getAsset('/resume.pdf'), target: '_blank' }],
+  actions: [{ text: 'Resume', href: getAsset('/AyushDubey.pdf'), target: '_blank', download: 'AyushDubey.pdf' }],
 };
 
 export const footerData = {
@@ -28,7 +28,7 @@ export const footerData = {
         { text: 'GitHub', href: 'https://github.com/AyushDocs' },
         { text: 'LinkedIn', href: 'https://www.linkedin.com/in/ayushdocs' },
         { text: 'LeetCode', href: 'https://leetcode.com/u/ayushdocs' },
-        { text: 'Resume (PDF)', href: getAsset('/resume.pdf') },
+        { text: 'Resume (PDF)', href: getAsset('/AyushDubey.pdf') },
       ],
     },
   ],

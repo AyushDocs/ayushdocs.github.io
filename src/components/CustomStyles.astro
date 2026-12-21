@@ -6,23 +6,36 @@
 
 <style is:inline>
   :root {
+    --ink-black: #03071e;
+    --night-bordeaux: #370617;
+    --black-cherry: #6a040f;
+    --oxblood: #9d0208;
+    --brick-ember: #d00000;
+    --red-ochre: #dc2f02;
+    --cayenne-red: #e85d04;
+    --deep-saffron: #f48c06;
+    --orange: #faa307;
+    --amber-flame: #ffba08;
+
     --aw-font-sans: var(--font-inter);
     --aw-font-serif: var(--font-inter);
     --aw-font-heading: var(--font-inter);
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-primary: var(--brick-ember);
+    --aw-color-secondary: var(--oxblood);
+    --aw-color-accent: var(--cayenne-red);
+    --aw-color-link: var(--oxblood);
 
-    --aw-color-text-heading: rgb(0 0 0);
-    --aw-color-text-default: rgb(16 16 16);
-    --aw-color-text-muted: rgb(16 16 16 / 66%);
-    --aw-color-bg-page: rgb(255 255 255);
+    --aw-color-text-heading: var(--ink-black);
+    --aw-color-text-default: rgb(30 10 15);
+    --aw-color-text-muted: rgb(55 6 23 / 66%);
+    --aw-color-bg-page: rgb(255 248 240);
 
-    --aw-color-bg-page-dark: rgb(8 9 10);
+    --aw-color-bg-page-dark: var(--night-bordeaux);
 
     ::selection {
-      background-color: lavender;
+      background-color: var(--amber-flame);
+      color: var(--ink-black);
     }
   }
 
@@ -31,18 +44,19 @@
     --aw-font-serif: var(--font-inter);
     --aw-font-heading: var(--font-inter);
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-primary: var(--cayenne-red);
+    --aw-color-secondary: var(--oxblood);
+    --aw-color-accent: var(--amber-flame);
+    --aw-color-link: var(--amber-flame);
 
-    --aw-color-text-heading: rgb(247, 248, 248);
-    --aw-color-text-default: rgb(229 236 246);
-    --aw-color-text-muted: rgb(229 236 246 / 66%);
-    --aw-color-bg-page: rgb(8 9 10);
+    --aw-color-text-heading: rgb(255 247 237);
+    --aw-color-text-default: rgb(255 240 230 / 92%);
+    --aw-color-text-muted: rgb(255 200 160 / 66%);
+    --aw-color-bg-page: var(--ink-black);
 
     ::selection {
-      background-color: black;
-      color: snow;
+      background-color: var(--amber-flame);
+      color: var(--ink-black);
     }
   }
 </style>

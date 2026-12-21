@@ -107,14 +107,20 @@ const metadata = {
     ]}
   >
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-amber-flame/10 dark:bg-transparent"></div>
     </Fragment>
   </Features3>
 
   <CallToAction
     actions={[
       { variant: 'primary', text: 'Email me', href: 'mailto:ayushalokdubey@gmail.com', icon: 'tabler:mail' },
-      { text: 'Download resume', href: getAsset('/resume.pdf'), target: '_blank', icon: 'tabler:download' },
+      {
+        text: 'Download resume',
+        href: getAsset('/AyushDubey.pdf'),
+        target: '_blank',
+        download: 'AyushDubey.pdf',
+        icon: 'tabler:download',
+      },
     ]}
   >
     <Fragment slot="title">Let's connect</Fragment>
