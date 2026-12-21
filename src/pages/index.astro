@@ -8,6 +8,7 @@ import Timeline from '~/components/widgets/Timeline.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import Projects from '~/components/widgets/Projects.astro';
 import LinkedInPosts from '~/components/widgets/LinkedInPosts.astro';
+import ContributionGraph from '~/components/widgets/ContributionGraph.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, I18N } from 'astrowind:config';
@@ -231,6 +232,13 @@ const structuredData = [
   />
 
   <LinkedInPosts id="linkedin" tagline="Posts" title="On LinkedIn" subtitle="Selected posts from my LinkedIn." />
+
+  <ContributionGraph
+    id="contributions"
+    tagline="Open source"
+    title="GitHub contributions"
+    subtitle="The last year of coding on GitHub, pulled fresh at every build."
+  />
 
   <Features3
     id="skills"

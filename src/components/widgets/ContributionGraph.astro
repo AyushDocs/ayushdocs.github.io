@@ -1,0 +1,117 @@
+---
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import type { Widget } from '~/types';
+
+export interface Props extends Widget {
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+}
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline = await Astro.slots.render('tagline'),
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props as Props;
+
+// GitHub exposes the public contribution calendar as HTML at
+// /users/<name>/contributions. It is fetched and parsed at build time, so the
+// graph is static in the output and refreshes on every (daily) rebuild. Any
+// failure renders nothing instead of breaking the build.
+interface ContributionDay {
+  date: string;
+  level: number;
+  count: number;
+}
+
+let days: ContributionDay[] = [];
+try {
+  const now = new Date();
+  const from = new Date(now.getTime() - 364 * 24 * 60 * 60 * 1000);
+  const url = `https://github.com/users/AyushDocs/contributions?from=${from.toISOString()}&to=${now.toISOString()}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  let html = '';
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (response.ok) html = await response.text();
+  } finally {
+    clearTimeout(timer);
+  }
+
+  const counts = new Map<string, number>();
+  for (const match of html.matchAll(/<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g)) {
+    const text = match[2].trim();
+    const leading = /^([\d,]+)/.exec(text)?.[1];
+    counts.set(match[1], text.startsWith('No contributions') ? 0 : parseInt(leading?.replace(/,/g, '') ?? '', 10) || 0);
+  }
+
+  for (const match of html.matchAll(/<td\b[^>]*>/g)) {
+    const tag = match[0];
+    const date = /data-date="(\d{4}-\d{2}-\d{2})"/.exec(tag)?.[1];
+    const level = /data-level="(\d)"/.exec(tag)?.[1];
+    const cellId = /id="(contribution-day-component-[^"]+)"/.exec(tag)?.[1];
+    if (date && level) days.push({ date, level: Number(level), count: cellId ? (counts.get(cellId) ?? 0) : 0 });
+  }
+  days.sort((a, b) => a.date.localeCompare(b.date));
+} catch {
+  days = [];
+}
+
+const total = days.reduce((sum, day) => sum + day.count, 0);
+const offset = days.length ? new Date(`${days[0].date}T00:00:00Z`).getUTCDay() : 0;
+const levelClasses = [
+  'bg-black-cherry/10 dark:bg-white/10',
+  'bg-black-cherry/40 dark:bg-black-cherry',
+  'bg-oxblood dark:bg-oxblood',
+  'bg-cayenne-red dark:bg-cayenne-red',
+  'bg-amber-flame dark:bg-amber-flame',
+];
+---
+
+{
+  days.length > 0 && (
+    <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+      <Headline
+        title={title}
+        subtitle={subtitle}
+        tagline={tagline}
+        classes={classes?.headline as Record<string, string>}
+      />
+
+      <div class="overflow-x-auto pb-2">
+        <div
+          role="img"
+          aria-label={`${total.toLocaleString()} GitHub contributions in the last year`}
+          class="mx-auto grid w-max grid-flow-col grid-rows-7 gap-[3px]"
+        >
+          {Array.from({ length: offset }).map(() => (
+            <div aria-hidden="true" class="h-[11px] w-[11px]" />
+          ))}
+          {days.map((day) => (
+            <div
+              title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`}
+              class:list={['h-[11px] w-[11px] rounded-[2px]', levelClasses[day.level] ?? levelClasses[0]]}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div class="mx-auto mt-3 flex w-max max-w-full items-center justify-between gap-4 text-xs text-muted">
+        <span>{total.toLocaleString()} contributions in the last year</span>
+        <span class="flex items-center gap-1.5">
+          Less
+          {levelClasses.map((levelClass) => (
+            <span class:list={['inline-block h-[11px] w-[11px] rounded-[2px]', levelClass]} />
+          ))}
+          More
+        </span>
+      </div>
+    </WidgetWrapper>
+  )
+}
