@@ -7,6 +7,7 @@ import Features3 from '~/components/widgets/Features3.astro';
 import Timeline from '~/components/widgets/Timeline.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import Projects from '~/components/widgets/Projects.astro';
+import LinkedInPosts from '~/components/widgets/LinkedInPosts.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, I18N } from 'astrowind:config';
@@ -64,9 +65,9 @@ const structuredData = [
   >
     <Fragment slot="title">Ayush Dubey</Fragment>
     <Fragment slot="subtitle">
-      CS undergraduate at Punjab Engineering College (2028) with a year of backend experience. I build systems from
-      scratch to understand what is underneath the frameworks: a SQLite-compatible engine, a Redis-compatible server,
-      and the APIs behind 15–20 products.
+      CS undergraduate at Punjab Engineering College (2028) with over a year of backend experience, including RohIndia
+      and the early-stage startup Eatloop. I build systems from scratch to understand what is underneath the frameworks:
+      a SQLite-compatible engine, a Redis-compatible server, and the APIs behind 15–20 products.
     </Fragment>
   </Hero>
 
@@ -83,14 +84,14 @@ const structuredData = [
   <Features3
     id="about"
     title="About me"
-    subtitle="Backend-focused CS undergraduate seeking a Summer 2027 SWE internship, with a year of backend experience at RohIndia and research experience at IIT Delhi. B.Tech CSE at PEC (CGPA 8.78, minor in Quantum Technologies at 9.0), alongside a BS in Data Science and Applications from IIT Madras (CGPA 8.38)."
+    subtitle="Backend-focused CS undergraduate seeking a Summer 2027 SWE internship, with over a year of backend experience at RohIndia and Eatloop, plus research experience at IIT Delhi. B.Tech CSE at PEC (CGPA 8.78, minor in Quantum Technologies at 9.0), alongside a BS in Data Science and Applications from IIT Madras (CGPA 8.38)."
     columns={3}
     defaultIcon="tabler:point-filled"
     items={[
       {
         title: 'Backend engineering',
         description:
-          'Built ~100 REST API endpoints across 15–20 products at RohIndia; designed the backend for Ordex, an ERP platform, with tiered storage for privacy and cost.',
+          'Built ~100 REST API endpoints across 15–20 products at RohIndia; designed the backend for Ordex, an ERP platform, with tiered storage for privacy and cost. Before that, at Eatloop, built TypeScript and PostgreSQL backend APIs for an ordering and delivery platform.',
       },
       {
         title: 'Systems from scratch',
@@ -114,7 +115,7 @@ const structuredData = [
     layout="alternate"
     tagline="Experience"
     title="Where I've worked & researched"
-    subtitle="Backend engineering at RohIndia, a research internship at IIT Delhi, and an ongoing honours project on blockchain payments."
+    subtitle="Backend engineering at RohIndia and Eatloop, a research internship at IIT Delhi, and an ongoing honours project on blockchain payments."
     items={[
       {
         date: 'Aug 2025 – Aug 2026',
@@ -129,6 +130,13 @@ const structuredData = [
         description:
           'Built a parameterized Python simulation framework (NumPy, SciPy) for semiconductor device behavior, with a nonlinear solver (Newton–Raphson, tridiagonal Jacobian factorization) matching published results within 3.15%; presented results to senior researchers.',
         icon: 'tabler:flask',
+      },
+      {
+        date: 'Jan 2025 – May 2025',
+        title: 'Back End Developer (Part-time), Eatloop',
+        description:
+          'Early-stage ordering and delivery platform (Maharashtra, remote). Developed backend APIs in TypeScript and PostgreSQL, implemented role-based authentication and order-management workflows, and integrated WhatsApp Business APIs for order tracking and customer communication. Contributed to containerized development and deployment workflows using Docker, collaborating with frontend developers and designers in an iterative environment.',
+        icon: 'tabler:server',
       },
       {
         date: '3 years',
@@ -213,6 +221,13 @@ const structuredData = [
     }}
   />
 
+  <LinkedInPosts
+    id="linkedin"
+    tagline="Posts"
+    title="On LinkedIn"
+    subtitle="Selected posts from my LinkedIn, embedded live from LinkedIn. Hackathons, internships and things I am building."
+  />
+
   <Features3
     id="skills"
     title="Skills"
@@ -222,11 +237,11 @@ const structuredData = [
     items={[
       {
         title: 'Languages',
-        description: 'Java, C++, Python, JavaScript, SQL.',
+        description: 'Java, C++, Python, JavaScript, TypeScript, SQL.',
       },
       {
         title: 'Backend & testing',
-        description: 'Spring Boot, Node.js, REST APIs, SQLite, JUnit, Spring MockMvc, Jest, TDD.',
+        description: 'Spring Boot, Node.js, REST APIs, PostgreSQL, SQLite, JUnit, Spring MockMvc, Jest, TDD.',
       },
       {
         title: 'Tools, cloud & ML',

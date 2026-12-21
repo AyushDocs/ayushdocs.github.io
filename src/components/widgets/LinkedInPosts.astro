@@ -1,0 +1,71 @@
+---
+import Button from '~/components/ui/Button.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { linkedinPosts, LINKEDIN_PROFILE_URL } from '~/data/linkedin-posts';
+import type { Widget } from '~/types';
+
+export interface Props extends Widget {
+  title?: string;
+  subtitle?: string;
+  tagline?: string;
+}
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline = await Astro.slots.render('tagline'),
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props as Props;
+---
+
+{
+  linkedinPosts.length > 0 && (
+    <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+      <Headline
+        title={title}
+        subtitle={subtitle}
+        tagline={tagline}
+        classes={classes?.headline as Record<string, string>}
+      />
+
+      <div class="flex flex-col items-center gap-10">
+        {linkedinPosts.map(({ activityId, href }) => (
+          <figure class="w-full max-w-[560px]">
+            <iframe
+              src={`https://www.linkedin.com/embed/feed/update/urn:li:activity:${activityId}`}
+              title="Ayush Dubey post on LinkedIn"
+              loading="lazy"
+              allowfullscreen
+              height="520"
+              class="w-full rounded-xl border border-gray-200 bg-white shadow-sm dark:border-slate-700"
+            />
+            <figcaption class="mt-2 text-center text-sm">
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-muted hover:text-primary hover:underline"
+              >
+                View this post on LinkedIn
+              </a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="mt-10 flex justify-center">
+        <Button
+          variant="primary"
+          text="See all posts on LinkedIn"
+          href={`${LINKEDIN_PROFILE_URL}/recent-activity/all/`}
+          target="_blank"
+          icon="tabler:brand-linkedin"
+        />
+      </div>
+    </WidgetWrapper>
+  )
+}
