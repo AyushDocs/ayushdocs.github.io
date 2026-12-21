@@ -71,6 +71,12 @@ const structuredData = [
     <Fragment slot="subtitle">
       CS undergraduate at Punjab Engineering College (2028) with over a year of backend experience, including RohIndia
       and the early-stage startup Eatloop. I build systems from scratch to understand what is underneath the frameworks.
+      <span class="sr-only">Backend systems, databases from scratch, distributed systems and REST APIs.</span>
+      <br />
+      <span aria-hidden="true"
+        >I build <span id="typewriter" class="font-semibold text-primary">backend systems.</span><span
+          class="ml-0.5 inline-block h-[1em] w-[2px] animate-pulse bg-primary align-[-0.12em]"></span></span
+      >
     </Fragment>
   </Hero>
 
@@ -307,4 +313,50 @@ const structuredData = [
       payments. The fastest way to reach me is email.
     </Fragment>
   </CallToAction>
+
+  <script>
+    // Hero typewriter: cycles through what Ayush builds. Static under reduced motion.
+    const typewriterEl = document.getElementById('typewriter');
+    if (typewriterEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const phrases = [
+        'backend systems.',
+        'databases from scratch.',
+        'distributed systems.',
+        'REST APIs and CI/CD pipelines.',
+      ];
+      let phraseIndex = 0;
+      let charIndex = phrases[0].length;
+      let deleting = true;
+
+      const tick = () => {
+        if (!document.contains(typewriterEl)) return;
+        let delay: number;
+        if (deleting) {
+          charIndex--;
+          if (charIndex <= 0) {
+            charIndex = 0;
+            deleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            delay = 250;
+          } else {
+            delay = 35;
+          }
+        } else {
+          charIndex++;
+          if (charIndex >= phrases[phraseIndex].length) {
+            charIndex = phrases[phraseIndex].length;
+            deleting = true;
+            delay = 1800;
+          } else {
+            delay = 70;
+          }
+        }
+        typewriterEl.textContent = phrases[phraseIndex].slice(0, charIndex);
+        setTimeout(tick, delay);
+      };
+
+      // The first phrase is rendered server-side; start by deleting it after a pause.
+      setTimeout(tick, 1800);
+    }
+  </script>
 </Layout>
