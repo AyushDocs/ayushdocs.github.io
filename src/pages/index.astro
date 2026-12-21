@@ -7,7 +7,6 @@ import Timeline from '~/components/widgets/Timeline.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import Projects from '~/components/widgets/Projects.astro';
 import ContributionGraph from '~/components/widgets/ContributionGraph.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, I18N } from 'astrowind:config';
 import { getAsset } from '~/utils/permalinks';
@@ -40,9 +39,6 @@ const structuredData = [
       'https://github.com/AyushDocs',
       'https://www.linkedin.com/in/ayushdocs',
       'https://leetcode.com/u/ayushdocs',
-      'https://codeforces.com/profile/ayushalokdubey',
-      'https://www.codechef.com/users/ayushdocs',
-      'https://atcoder.jp/users/AyushDocs',
     ],
   },
 ];
@@ -53,7 +49,7 @@ const structuredData = [
 
   <Hero
     id="hero"
-    tagline="Chandigarh, India · PEC '28"
+    tagline="Chandigarh, India · Open to remote or hybrid"
     actions={[
       {
         variant: 'primary',
@@ -70,7 +66,7 @@ const structuredData = [
     <Fragment slot="subtitle">
       I build databases and servers from scratch. Seeking a Summer 2027 backend internship.
       <br />
-      <span class="text-base">Current focus: </span>
+      <span class="mt-5 block text-base">Current focus: </span>
       <span class="sr-only">B+tree storage, non-blocking I/O, server replication and numerical simulation.</span>
       <span aria-hidden="true">
         <span id="typewriter" class="font-semibold text-primary">B+tree storage</span><span
@@ -108,25 +104,40 @@ const structuredData = [
   <Projects
     id="projects"
     title="Projects"
-    subtitle="Side projects and research builds. Code is on GitHub."
-    tagline="Portfolio"
+    subtitle="The two systems projects I’ve developed most deeply."
+    tagline="Featured"
+    columns={2}
     items={[
       {
         title: 'AeroSQL',
-        description:
-          'Reads SQLite-format .db files; built from scratch in Java 21 with B+tree storage, a SQL parser and mmap I/O.',
+        description: `<ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-heading">Format:</strong> Reads SQLite-format .db files.</li>
+          <li><strong class="font-semibold text-heading">Internals:</strong> B+tree storage, SQL parser and mmap I/O.</li>
+          <li><strong class="font-semibold text-heading">Hard problem:</strong> Recover malformed databases by repairing headers, inferring page size and rebuilding salvageable sqlite_master metadata.</li>
+        </ul>`,
         tags: ['Java 21', 'B+tree'],
         href: 'https://github.com/AyushDocs/AeroSql',
-        result: '~0.22 ms at 1M rows; 107 JUnit tests',
+        result: '107 tests cover parsing, B-tree writes and database recovery; ~0.22 ms at 1M rows',
       },
       {
         title: 'RedisImpl',
-        description:
-          'Redis-compatible server in Java on a non-blocking NIO event loop, with persistence and replication.',
+        description: `<ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-heading">Networking:</strong> Redis-compatible server on a non-blocking Java NIO event loop.</li>
+          <li><strong class="font-semibold text-heading">Persistence:</strong> Supports AOF and RDB; startup selects the newer non-empty source.</li>
+          <li><strong class="font-semibold text-heading">Hard problem:</strong> Full replica sync seeds from an RDB snapshot before streaming updates.</li>
+        </ul>`,
         tags: ['Java', 'NIO'],
         href: 'https://github.com/AyushDocs/RedisImpl',
         result: 'Verified against the real redis-cli',
       },
+    ]}
+  />
+
+  <Projects
+    title="More projects"
+    tagline="Also built"
+    columns={4}
+    items={[
       {
         title: 'File Server',
         description:
@@ -153,14 +164,17 @@ const structuredData = [
         href: 'https://github.com/AyushDocs/spad-simulator-showcase',
       },
     ]}
-    callToAction={{
-      variant: 'primary',
-      text: 'See all 86 repositories on GitHub',
-      href: 'https://github.com/AyushDocs?tab=repositories',
-      target: '_blank',
-      icon: 'tabler:brand-github',
-    }}
   />
+  <p class="mx-auto mt-8 max-w-6xl px-6 text-center text-sm text-muted">
+    <a
+      href="https://github.com/AyushDocs?tab=repositories"
+      class="font-medium text-primary hover:underline"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Browse all repositories on GitHub
+    </a>
+  </p>
   <p class="mx-auto mt-8 max-w-6xl px-6 text-center text-sm text-muted">
     Also built:
     <a
@@ -176,57 +190,69 @@ const structuredData = [
 
   <Timeline
     id="experience"
-    layout="alternate"
+    layout="vertical"
     tagline="Experience"
     title="Where I've worked & researched"
-    subtitle="Backend engineering at RohIndia and Eatloop, a research internship at IIT Delhi, and an ongoing honours project on blockchain payments."
+    subtitle="Backend engineering at RohIndia and Eatloop, research at IIT Delhi, and a blockchain retail-payments design project."
     items={[
       {
-        date: 'Jun 2026 – Jul 2026',
-        title: `Research Intern, IIT Delhi, <a href="https://qmdhub.co.in/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">QMD Hub</a>`,
-        description:
-          'Built a parameterized Python simulation framework (NumPy, SciPy) for semiconductor device behavior, with a nonlinear solver (Newton–Raphson, tridiagonal Jacobian factorization) matching published results within 3.15%; presented results to senior researchers. Mentored by <a href="https://www.linkedin.com/in/smita-srivastava-065020215/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">Smita Srivastava</a>, supervised by <a href="https://www.linkedin.com/in/dr-pawan-kumar-4aba1212a/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">Dr. Pawan Kumar</a>, in the group of <a href="https://web.iitd.ac.in/~rsingh/" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">Prof. Rajendra Singh</a>.',
-        icon: 'tabler:flask',
-        image: `<img src="${qmdLogo.src}" alt="QMD Hub logo" class="mt-4 h-14 w-auto" loading="lazy" />`,
+        date: 'Ongoing',
+        title: 'Honours Project: Blockchain Retail Payment Design',
+        description: `<ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-heading">Design:</strong> Layer-2 retail-payments system using Solidity smart contracts and zero-knowledge proofs.</li>
+          <li><strong class="font-semibold text-heading">Completed:</strong> System architecture and first-semester research report.</li>
+          <li><strong class="font-semibold text-heading">Advisor:</strong> Dr. Mamta Dabra, PEC.</li>
+        </ul>`,
+        icon: 'tabler:link',
+        highlight: true,
       },
       {
         date: 'Aug 2025 – Aug 2026',
         title: `Backend Engineering Intern, <a href="https://rohindia.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">RohIndia</a>, Chandigarh`,
-        description:
-          'Cut build time by 52% (3m17s to 1m35s) and reduced site downtime during deployment uploads and restarts by 18% by redesigning GitHub Actions CI/CD. Built ~100 authenticated and validated HTTP endpoints across 15–20 products, including magazine, fashion and AI. On-site in Chandigarh; part-time remote evenings Jun–Jul 2026 during the IIT Delhi research internship.',
+        description: `<ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-heading">CI/CD:</strong> Cut build time by 52% (3m17s to 1m35s) and deployment downtime by 18% during uploads and restarts.</li>
+          <li><strong class="font-semibold text-heading">APIs:</strong> Built about 100 authenticated and validated HTTP endpoints across 15–20 magazine, fashion and AI products.</li>
+          <li><strong class="font-semibold text-heading">Schedule:</strong> On-site in Chandigarh; part-time remote evenings in Jun–Jul 2026 during the IIT Delhi internship.</li>
+        </ul>`,
         icon: 'tabler:briefcase',
+      },
+      {
+        date: 'Jun 2026 – Jul 2026',
+        title: `Research Intern, IIT Delhi, <a href="https://qmdhub.co.in/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">QMD Hub</a>`,
+        description: `<ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-heading">Simulation:</strong> Built a parameterized semiconductor-device model in Python with NumPy and SciPy.</li>
+          <li><strong class="font-semibold text-heading">Solver:</strong> Implemented Newton–Raphson with tridiagonal Jacobian factorization; results matched published values within 3.15%.</li>
+          <li><strong class="font-semibold text-heading">Research:</strong> Presented results to senior researchers; mentored by Smita Srivastava and supervised by Dr. Pawan Kumar in Prof. Rajendra Singh’s group.</li>
+        </ul>`,
+        icon: 'tabler:flask',
+        image: `<img src="${qmdLogo.src}" alt="QMD Hub logo" class="mt-4 h-14 w-auto" loading="lazy" />`,
       },
       {
         date: 'Jan 2025 – May 2025',
         title: 'Back End Developer (Part-time), Eatloop',
-        description:
-          'Early-stage ordering and delivery platform (Maharashtra, remote). Built TypeScript and PostgreSQL backend APIs with role-based auth and order workflows, and integrated WhatsApp Business APIs. Worked in Docker with frontend and design.',
+        description: `<ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-heading">Product:</strong> Early-stage ordering and delivery platform serving Maharashtra.</li>
+          <li><strong class="font-semibold text-heading">Backend:</strong> Built TypeScript and PostgreSQL APIs with role-based authentication, order workflows and WhatsApp Business integration.</li>
+          <li><strong class="font-semibold text-heading">Collaboration:</strong> Worked in Docker with frontend and design teammates.</li>
+        </ul>`,
         icon: 'tabler:server',
       },
       {
-        date: '3 years',
         title: 'ACM Student Chapter, PEC: Member to Executive Body',
-        description:
-          'Built a Spring Boot service that auto-generates certificate PDFs, replacing manual creation. 3rd place, ACM CSS Ideathon (2025).',
+        description: `<ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-heading">Certificate service:</strong> Generated certificates for 800 participants at the latest ACM hackathon; Gmail rate limits made delivery take about an hour.</li>
+          <li><strong class="font-semibold text-heading">Achievement:</strong> 3rd place, ACM CSS Ideathon (2025).</li>
+        </ul>`,
         icon: 'tabler:award',
       },
-      {
-        date: 'Ongoing',
-        title: 'Honours Project: Blockchain Retail Payments',
-        description:
-          'Researching a reliable, scalable blockchain-based retail payments system: a Layer-2 design with Solidity smart contracts and zero-knowledge proofs for near-instant payment confirmation (advisor: Dr. Mamta Dabra, PEC). Completed the Layer-2 system architecture and first-semester research report.',
-        icon: 'tabler:link',
-        highlight: true,
-      },
-      { icon: 'tabler:dots', ghost: true },
     ]}
   />
 
   <ContributionGraph
     id="contributions"
-    tagline="Open source"
-    title="GitHub contributions"
-    subtitle="The last year of coding on GitHub, pulled fresh at every build."
+    tagline="GitHub"
+    title="Activity over the last year"
+    subtitle="A snapshot of activity across my repositories."
   />
 
   <Features3
@@ -256,10 +282,6 @@ const structuredData = [
         title: 'Blockchain',
         description: 'Solidity, Layer-2 scaling, zero-knowledge proofs.',
       },
-      {
-        title: 'Achievements & leadership',
-        description: 'ACM Student Chapter, PEC executive body. 3rd place, ACM CSS Ideathon (2025).',
-      },
     ]}
   >
     <Fragment slot="bg">
@@ -272,54 +294,58 @@ const structuredData = [
     title="Education"
     items={[
       {
-        title:
-          'B.Tech, Computer Science & Engineering <br /> <span class="font-normal">Punjab Engineering College (PEC), Chandigarh</span> <br /> <span class="text-sm font-normal">Expected 2028 · CGPA 8.78 · Minor in Quantum Technologies: CGPA 9.0</span>',
+        title: 'B.Tech, Computer Science & Engineering',
+        description: `<strong class="font-semibold text-heading">Punjab Engineering College (PEC), Chandigarh</strong>
+          <ul class="mt-2 list-disc space-y-1 pl-5">
+            <li><strong class="font-semibold">Expected:</strong> 2028</li>
+            <li><strong class="font-semibold">CGPA:</strong> 8.78</li>
+            <li><strong class="font-semibold">Minor:</strong> Quantum Technologies (CGPA 9.0)</li>
+          </ul>`,
         icon: 'tabler:school',
       },
       {
-        title:
-          'BS, Data Science and Applications <br /> <span class="font-normal">Indian Institute of Technology Madras (Remote)</span> <br /> <span class="text-sm font-normal">Expected 2028 · CGPA 8.38</span>',
+        title: 'BS, Data Science and Applications',
+        description: `<strong class="font-semibold text-heading">Indian Institute of Technology Madras (Remote)</strong>
+          <ul class="mt-2 list-disc space-y-1 pl-5">
+            <li><strong class="font-semibold">Expected:</strong> 2028</li>
+            <li><strong class="font-semibold">CGPA:</strong> 8.38</li>
+          </ul>`,
         icon: 'tabler:school',
       },
     ]}
     classes={{ container: 'max-w-3xl' }}
   />
 
-  <CallToAction
-    id="contact-cta"
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Email me',
-        href: 'mailto:ayushalokdubey@gmail.com',
-        icon: 'tabler:mail',
-      },
-      {
-        text: 'Download resume',
-        href: getAsset('/AyushDubey.pdf'),
-        target: '_blank',
-        download: 'AyushDubey.pdf',
-        icon: 'tabler:download',
-      },
-    ]}
-  >
-    <Fragment slot="title">Open to Summer 2027 SWE internships</Fragment>
-    <Fragment slot="subtitle">
-      Available Jun–Jul 2027 for backend and systems internships, remote or hybrid, based in Chandigarh (IST). The
-      fastest way to reach me is email.
-    </Fragment>
-  </CallToAction>
-
   <script>
-    const typewriterEl = document.getElementById('typewriter');
-    if (typewriterEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let activeTypewriter: HTMLElement | null = null;
+    let typewriterTimer = 0;
+
+    const startTypewriter = () => {
+      const typewriterEl = document.getElementById('typewriter');
+
+      if (!typewriterEl) {
+        window.clearTimeout(typewriterTimer);
+        typewriterTimer = 0;
+        activeTypewriter = null;
+        return;
+      }
+
+      if (typewriterEl === activeTypewriter || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+
+      window.clearTimeout(typewriterTimer);
+      activeTypewriter = typewriterEl;
       const phrases = ['B+tree storage', 'non-blocking I/O', 'server replication', 'numerical simulation'];
       let phraseIndex = 0;
       let charIndex = phrases[0].length;
       let deleting = true;
 
       const tick = () => {
-        if (!document.contains(typewriterEl)) return;
+        if (!document.contains(typewriterEl)) {
+          activeTypewriter = null;
+          return;
+        }
 
         let delay: number;
         if (deleting) {
@@ -344,10 +370,13 @@ const structuredData = [
         }
 
         typewriterEl.textContent = phrases[phraseIndex].slice(0, charIndex);
-        setTimeout(tick, delay);
+        typewriterTimer = window.setTimeout(tick, delay);
       };
 
-      setTimeout(tick, 1800);
-    }
+      typewriterTimer = window.setTimeout(tick, 1800);
+    };
+
+    startTypewriter();
+    document.addEventListener('astro:page-load', startTypewriter);
   </script>
 </Layout>

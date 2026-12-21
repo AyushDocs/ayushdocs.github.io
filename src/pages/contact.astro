@@ -2,22 +2,20 @@
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import Features2 from '~/components/widgets/Features2.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
 import { getAsset } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Contact',
-  description:
-    'Contact Ayush Dubey: email, GitHub, LinkedIn, LeetCode, Codeforces, CodeChef and AtCoder. Open to Summer 2027 SWE internships. Based in Chandigarh, India.',
+  description: 'Contact Ayush Dubey by email, LinkedIn or GitHub. Based in Chandigarh; open to remote or hybrid roles.',
 };
 ---
 
 <Layout metadata={metadata}>
-  <HeroText tagline="Contact" title="Let's Connect!" />
+  <HeroText title="Contact" />
 
   <Features2
     title="Reach me directly"
-    subtitle="Email is fastest. I'm open to Summer 2027 SWE internships (backend / systems) and happy to talk about databases, distributed systems and blockchain payments research."
+    subtitle="Based in Chandigarh, open to remote or hybrid roles. Email is the fastest way to reach me."
     columns={2}
     items={[
       {
@@ -45,29 +43,6 @@ const metadata = {
         href: 'https://leetcode.com/u/ayushdocs',
       },
       {
-        title: 'Codeforces',
-        description: 'codeforces.com/profile/ayushalokdubey',
-        icon: 'tabler:code',
-        href: 'https://codeforces.com/profile/ayushalokdubey',
-      },
-      {
-        title: 'CodeChef',
-        description: 'codechef.com/users/ayushdocs',
-        icon: 'tabler:chef-hat',
-        href: 'https://www.codechef.com/users/ayushdocs',
-      },
-      {
-        title: 'AtCoder',
-        description: 'atcoder.jp/users/AyushDocs',
-        icon: 'tabler:letter-a',
-        href: 'https://atcoder.jp/users/AyushDocs',
-      },
-      {
-        title: 'Location',
-        description: 'Chandigarh, India (PEC). Remote-friendly; previously on-site in Chandigarh and New Delhi.',
-        icon: 'tabler:map-pin',
-      },
-      {
         title: 'Resume',
         description: 'One-page PDF: experience at RohIndia and IIT Delhi, featured projects and skills.',
         icon: 'tabler:download',
@@ -75,14 +50,4 @@ const metadata = {
       },
     ]}
   />
-
-  <CallToAction
-    actions={[
-      { variant: 'primary', text: 'Email me', href: 'mailto:ayushalokdubey@gmail.com', icon: 'tabler:mail' },
-      { text: 'View projects', href: '/#projects', icon: 'tabler:arrow-right' },
-    ]}
-  >
-    <Fragment slot="title">Open to Summer 2027 SWE internships</Fragment>
-    <Fragment slot="subtitle">Backend and systems roles. I reply to email promptly.</Fragment>
-  </CallToAction>
 </Layout>

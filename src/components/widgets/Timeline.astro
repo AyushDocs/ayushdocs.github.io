@@ -84,7 +84,7 @@ const alternate = layout === 'alternate';
               set:html={itemTitle}
             />
           )}
-          {description && <p class="mt-2 text-muted text-pretty" set:html={description} />}
+          {description && <div class="mt-2 text-muted text-pretty" set:html={description} />}
           {image &&
             (typeof image === 'string' ? (
               <Fragment set:html={image} />
