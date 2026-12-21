@@ -69,8 +69,7 @@ const structuredData = [
     <Fragment slot="title">Ayush Dubey</Fragment>
     <Fragment slot="subtitle">
       CS undergraduate at Punjab Engineering College (2028) with over a year of backend experience, including RohIndia
-      and the early-stage startup Eatloop. I build systems from scratch to understand what is underneath the frameworks:
-      a SQLite-compatible engine, a Redis-compatible server, and the APIs behind 15–20 products.
+      and the early-stage startup Eatloop. I build systems from scratch to understand what is underneath the frameworks.
     </Fragment>
   </Hero>
 
@@ -94,12 +93,12 @@ const structuredData = [
       {
         title: 'Backend engineering',
         description:
-          'Built ~100 REST API endpoints across 15–20 products at RohIndia; designed the backend for Ordex, an ERP platform, with tiered storage for privacy and cost. Before that, at Eatloop, built TypeScript and PostgreSQL backend APIs for an ordering and delivery platform.',
+          'Built ~100 REST API endpoints across 15–20 products at RohIndia. Before that, backend APIs in TypeScript and PostgreSQL at Eatloop.',
       },
       {
         title: 'Systems from scratch',
         description:
-          'AeroSQL (SQLite-compatible engine in Java 21) and RedisImpl (Redis-compatible server in Java), built to learn B-trees, event loops, persistence and replication first-hand.',
+          'Database and server internals built from scratch in Java, to learn storage, networking and replication first-hand.',
       },
       {
         title: 'Research & simulation',
@@ -121,10 +120,17 @@ const structuredData = [
     subtitle="Backend engineering at RohIndia and Eatloop, a research internship at IIT Delhi, and an ongoing honours project on blockchain payments."
     items={[
       {
+        date: 'Jan 2025 – May 2025',
+        title: 'Back End Developer (Part-time), Eatloop',
+        description:
+          'Early-stage ordering and delivery platform (Maharashtra, remote). Built TypeScript and PostgreSQL backend APIs with role-based auth and order workflows, and integrated WhatsApp Business APIs. Worked in Docker with frontend and design.',
+        icon: 'tabler:server',
+      },
+      {
         date: 'Aug 2025 – Aug 2026',
         title: 'Backend Engineering Intern, RohIndia, Chandigarh',
         description:
-          'Cut build time by 52% (3m17s to 1m35s) and deployment downtime by 18% by redesigning the CI/CD pipeline in GitHub Actions with automated rollbacks and health-check monitoring. Built ~100 REST API endpoints across 15–20 products, designed the backend for the Ordex ERP platform, and built Heka, an AI assistant that generates Python server code, replacing WebSockets with Server-Sent Events for its real-time layer because the WSGI-only host could not support them.',
+          'Cut build time by 52% (3m17s to 1m35s) and deployment downtime by 18% by redesigning the CI/CD pipeline in GitHub Actions. Built ~100 REST API endpoints across 15–20 products.',
         icon: 'tabler:briefcase',
       },
       {
@@ -133,13 +139,6 @@ const structuredData = [
         description:
           'Built a parameterized Python simulation framework (NumPy, SciPy) for semiconductor device behavior, with a nonlinear solver (Newton–Raphson, tridiagonal Jacobian factorization) matching published results within 3.15%; presented results to senior researchers.',
         icon: 'tabler:flask',
-      },
-      {
-        date: 'Jan 2025 – May 2025',
-        title: 'Back End Developer (Part-time), Eatloop',
-        description:
-          'Early-stage ordering and delivery platform (Maharashtra, remote). Developed backend APIs in TypeScript and PostgreSQL, implemented role-based authentication and order-management workflows, and integrated WhatsApp Business APIs for order tracking and customer communication. Contributed to containerized development and deployment workflows using Docker, collaborating with frontend developers and designers in an iterative environment.',
-        icon: 'tabler:server',
       },
       {
         date: '3 years',
@@ -162,57 +161,56 @@ const structuredData = [
 
   <Projects
     id="projects"
-    title="Featured projects"
-    subtitle="Systems built from scratch and production-minded services. Every one is on GitHub with a README, tests and run instructions."
+    title="Projects"
+    subtitle="Side projects and research builds. Code is on GitHub."
     tagline="Portfolio"
     items={[
       {
         title: 'AeroSQL',
         description:
-          'A SQLite-compatible database engine built from scratch in Java 21. Its files open in the real sqlite3 CLI and pass integrity check, including recovery from malformed databases. B+tree page manager, varint/record codec, recursive-descent SQL parser (WHERE, ORDER BY, LIMIT) and mmap storage with file-growth remapping and free-list reuse.',
-        tags: ['Java 21', 'Maven', 'B+tree', 'JUnit'],
+          'SQLite-compatible database engine in Java 21, built from scratch: B+tree storage, a SQL parser and mmap I/O.',
+        tags: ['Java 21', 'B+tree'],
         href: 'https://github.com/AyushDocs/AeroSql',
-        result: '~0.22 ms indexed lookups at 1M rows, ~2,300× faster than a full scan; 107 tests',
       },
       {
         title: 'RedisImpl',
         description:
-          'A Redis-compatible server in Java on a single-threaded non-blocking NIO event loop, speaking RESP and verified against the real redis-cli. Strings, lists, hashes, MULTI/EXEC transactions, key expiry, append-only-log persistence, RDB snapshots (v5–11) and asynchronous master–replica replication.',
-        tags: ['Java', 'NIO', 'RESP', 'Replication'],
+          'Redis-compatible server in Java on a non-blocking NIO event loop, with persistence and replication.',
+        tags: ['Java', 'NIO'],
         href: 'https://github.com/AyushDocs/RedisImpl',
-        result: 'Verified against the real redis-cli, including replication in Docker Compose',
       },
       {
         title: 'file_server',
         description:
-          'A self-hosted, Cloudinary-style file storage API (Node.js/Express, Postgres, Redis): filesystem storage with metadata in Postgres, API-key auth, per-key rate limiting and quotas, chunked uploads, private files with HMAC-signed URLs, and sharp-powered image derivatives.',
-        tags: ['Node.js', 'Express', 'PostgreSQL', 'Redis'],
+          'Self-hosted file storage API in Node.js, PostgreSQL and Redis, with quotas and signed private links.',
+        tags: ['Node.js', 'PostgreSQL', 'Redis'],
         href: 'https://github.com/AyushDocs/file_server',
-        result: 'Docker Compose quick start, multi-node downloads and one-command backups',
       },
       {
         title: 'RateLimiter',
-        description:
-          'A production-ready rate limiter service in Spring Boot with four algorithms: fixed window, sliding window, token bucket and leaky bucket, in both local (in-memory) and distributed (Redis-backed) modes, wired as an HTTP interceptor.',
-        tags: ['Spring Boot', 'Redis', 'Java'],
+        description: 'Spring Boot rate limiter with four algorithms, in local or Redis-backed mode.',
+        tags: ['Spring Boot', 'Redis'],
         href: 'https://github.com/AyushDocs/RateLimiter',
-        result: 'LRU-bounded key tracking with IP, header or query-param key sources',
       },
       {
         title: 'Bharosa: Pharma Supply-Chain Tracing',
-        description:
-          'A blockchain-based dApp for tracing pharmaceutical batches from manufacturer to pharmacy: Solidity + Foundry contracts with role-based access, a React + wagmi frontend, and a Spring Boot + Web3j backend indexer that polls chain events into SQLite and serves a REST API.',
-        tags: ['Solidity', 'Foundry', 'Spring Boot', 'Web3j'],
+        description: 'Blockchain dApp for tracing pharma batches, with Solidity contracts and a Spring Boot indexer.',
+        tags: ['Solidity', 'Spring Boot'],
         href: 'https://github.com/AyushDocs/supply-chain-tracing',
-        result: 'Roles for manufacturer, distributor, pharmacy, regulator and auditor',
       },
       {
         title: 'SPAD Simulator Showcase, IIT Delhi',
-        description:
-          'Public showcase of a 1D SAGCM InGaAs/InP SPAD simulator built at IIT Delhi: nonlinear Poisson solver (Newton–Raphson, tridiagonal Jacobian), impact-ionization and dark-current modelling, with plots and a full report.',
-        tags: ['Python', 'NumPy', 'SciPy', 'Research'],
+        description: 'Public showcase of a 1D SPAD simulator built at IIT Delhi, with plots and a report.',
+        tags: ['Python', 'Research'],
         href: 'https://github.com/AyushDocs/spad-simulator-showcase',
-        result: 'Matches published results within 3.15%',
+      },
+      {
+        title: 'Ayush Quantum Adventure',
+        description:
+          'Interactive quantum mechanics labs in React and Three.js: topological matter, superconductors and spectroscopy.',
+        tags: ['React', 'Three.js'],
+        href: 'https://ayushdocs.github.io/Ayush-Quantum-Adventure/',
+        linkText: 'Explore the live labs',
       },
     ]}
     callToAction={{
@@ -224,12 +222,7 @@ const structuredData = [
     }}
   />
 
-  <LinkedInPosts
-    id="linkedin"
-    tagline="Posts"
-    title="On LinkedIn"
-    subtitle="Selected posts from my LinkedIn, embedded live from LinkedIn. Hackathons, internships and things I am building."
-  />
+  <LinkedInPosts id="linkedin" tagline="Posts" title="On LinkedIn" subtitle="Selected posts from my LinkedIn." />
 
   <Features3
     id="skills"
