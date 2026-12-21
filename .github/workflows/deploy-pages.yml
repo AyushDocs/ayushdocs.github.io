@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Rebuild daily so new dev.to posts appear without a push.
+  schedule:
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:

@@ -1,11 +1,11 @@
-import { getPermalink, getAsset } from './utils/permalinks';
+import { getPermalink, getAsset, getBlogPermalink } from './utils/permalinks';
 
 export const headerData = {
   links: [
     { text: 'About', href: getPermalink('/about') },
     { text: 'Experience', href: getPermalink('/#experience') },
     { text: 'Projects', href: getPermalink('/#projects') },
-    { text: 'Skills', href: getPermalink('/#skills') },
+    { text: 'Blog', href: getBlogPermalink() },
     { text: 'Contact', href: getPermalink('/contact') },
   ],
   actions: [{ text: 'Resume', href: getAsset('/AyushDubey.pdf'), target: '_blank', download: 'AyushDubey.pdf' }],
@@ -19,6 +19,7 @@ export const footerData = {
         { text: 'Home', href: getPermalink('/') },
         { text: 'About', href: getPermalink('/about') },
         { text: 'Projects', href: getPermalink('/#projects') },
+        { text: 'Blog', href: getBlogPermalink() },
         { text: 'Contact', href: getPermalink('/contact') },
       ],
     },
