@@ -2,14 +2,14 @@
 
 The template is fully static (`output: 'static'`), so it can be uploaded to Cloudflare as plain assets or built with the official adapter.
 
-## Option A — static assets (simplest)
+## Option A: static assets (simplest)
 
 The repo ships `wrangler.jsonc` with `assets.directory: "./dist"` and `not_found_handling: "404-page"`, so:
 
 1. Use the "Deploy to Cloudflare" button in the README, or run `npm run build && npx wrangler deploy` (the first run asks you to log in).
 2. Alternatively upload `dist/` by hand (Cloudflare Pages "direct upload"). No adapter needed either way.
 
-## Option B — `@astrojs/cloudflare` adapter
+## Option B: `@astrojs/cloudflare` adapter
 
 Needed only if you add server-rendered routes. Requires Astro ≥ 7.3 (the template ships 7.3.1).
 

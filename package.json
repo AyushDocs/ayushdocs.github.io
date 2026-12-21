@@ -1,7 +1,7 @@
 {
   "name": "ayushdocs-github-io",
   "version": "1.0.0",
-  "description": "Ayush Dubey's personal site — AstroWind (Astro 7 + Tailwind CSS v4), deployed to GitHub Pages.",
+  "description": "Ayush Dubey's personal site, built with AstroWind (Astro 7 + Tailwind CSS v4) and deployed to GitHub Pages.",
   "type": "module",
   "engines": {
     "node": ">=22.22.3"

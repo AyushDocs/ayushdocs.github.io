@@ -1,4 +1,4 @@
-# Ayush Dubey — Personal Site
+# Ayush Dubey | Personal Site
 
 Personal site of [Ayush Dubey](https://ayushdocs.github.io): backend-focused CS
 undergraduate at PEC Chandigarh (2028), seeking Summer 2027 SWE internships.

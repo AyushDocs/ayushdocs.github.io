@@ -1,6 +1,6 @@
 # Content Is Read at Build Time (Docker, SSR, volumes)
 
-Blog posts are an Astro **Content Collection** (`src/content.config.ts`, `glob()` loader over `src/data/post`). The collection is compiled during `astro build` and baked into `dist/`. Nothing re-reads `src/data/post` afterwards — not the static output, and not SSR either.
+Blog posts are an Astro **Content Collection** (`src/content.config.ts`, `glob()` loader over `src/data/post`). The collection is compiled during `astro build` and baked into `dist/`. Nothing re-reads `src/data/post` afterwards: not the static output, and not SSR either.
 
 ## Consequences
 

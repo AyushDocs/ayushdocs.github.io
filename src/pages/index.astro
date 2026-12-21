@@ -13,7 +13,7 @@ import { SITE, I18N } from 'astrowind:config';
 import { getAsset } from '~/utils/permalinks';
 
 const metadata = {
-  title: 'Ayush Dubey — Backend & Systems Engineer',
+  title: 'Ayush Dubey: Backend & Systems Engineer',
   ignoreTitleTemplate: true,
 };
 
@@ -65,7 +65,7 @@ const structuredData = [
     <Fragment slot="title">Ayush Dubey</Fragment>
     <Fragment slot="subtitle">
       CS undergraduate at Punjab Engineering College (2028) with a year of backend experience. I build systems from
-      scratch to understand what is underneath the frameworks — a SQLite-compatible engine, a Redis-compatible server,
+      scratch to understand what is underneath the frameworks: a SQLite-compatible engine, a Redis-compatible server,
       and the APIs behind 15–20 products.
     </Fragment>
   </Hero>
@@ -95,7 +95,7 @@ const structuredData = [
       {
         title: 'Systems from scratch',
         description:
-          'AeroSQL (SQLite-compatible engine in Java 21) and RedisImpl (Redis-compatible server in Java) — built to learn B-trees, event loops, persistence and replication first-hand.',
+          'AeroSQL (SQLite-compatible engine in Java 21) and RedisImpl (Redis-compatible server in Java), built to learn B-trees, event loops, persistence and replication first-hand.',
       },
       {
         title: 'Research & simulation',
@@ -118,21 +118,21 @@ const structuredData = [
     items={[
       {
         date: 'Aug 2025 – Aug 2026',
-        title: 'Backend Engineering Intern — RohIndia, Chandigarh',
+        title: 'Backend Engineering Intern, RohIndia, Chandigarh',
         description:
-          'Cut build time by 52% (3m17s to 1m35s) and deployment downtime by 18% by redesigning the CI/CD pipeline in GitHub Actions with automated rollbacks and health-check monitoring. Built ~100 REST API endpoints across 15–20 products, designed the backend for the Ordex ERP platform, and built Heka, an AI assistant that generates Python server code — replacing WebSockets with Server-Sent Events for its real-time layer because the WSGI-only host could not support them.',
+          'Cut build time by 52% (3m17s to 1m35s) and deployment downtime by 18% by redesigning the CI/CD pipeline in GitHub Actions with automated rollbacks and health-check monitoring. Built ~100 REST API endpoints across 15–20 products, designed the backend for the Ordex ERP platform, and built Heka, an AI assistant that generates Python server code, replacing WebSockets with Server-Sent Events for its real-time layer because the WSGI-only host could not support them.',
         icon: 'tabler:briefcase',
       },
       {
         date: 'Jun 2026 – Jul 2026',
-        title: 'Research Intern — IIT Delhi, QMD Hub',
+        title: 'Research Intern, IIT Delhi, QMD Hub',
         description:
           'Built a parameterized Python simulation framework (NumPy, SciPy) for semiconductor device behavior, with a nonlinear solver (Newton–Raphson, tridiagonal Jacobian factorization) matching published results within 3.15%; presented results to senior researchers.',
         icon: 'tabler:flask',
       },
       {
         date: '3 years',
-        title: 'ACM Student Chapter, PEC — Member to Executive Body',
+        title: 'ACM Student Chapter, PEC: Member to Executive Body',
         description:
           'Built a Spring Boot service that auto-generates certificate PDFs, replacing manual creation. 3rd place, ACM CSS Ideathon (2025).',
         icon: 'tabler:award',
@@ -152,16 +152,16 @@ const structuredData = [
   <Projects
     id="projects"
     title="Featured projects"
-    subtitle="Systems built from scratch and production-minded services — every one is on GitHub with a README, tests and run instructions."
+    subtitle="Systems built from scratch and production-minded services. Every one is on GitHub with a README, tests and run instructions."
     tagline="Portfolio"
     items={[
       {
         title: 'AeroSQL',
         description:
-          'A SQLite-compatible database engine built from scratch in Java 21 — its files open in the real sqlite3 CLI and pass integrity check, including recovery from malformed databases. B+tree page manager, varint/record codec, recursive-descent SQL parser (WHERE, ORDER BY, LIMIT) and mmap storage with file-growth remapping and free-list reuse.',
+          'A SQLite-compatible database engine built from scratch in Java 21. Its files open in the real sqlite3 CLI and pass integrity check, including recovery from malformed databases. B+tree page manager, varint/record codec, recursive-descent SQL parser (WHERE, ORDER BY, LIMIT) and mmap storage with file-growth remapping and free-list reuse.',
         tags: ['Java 21', 'Maven', 'B+tree', 'JUnit'],
         href: 'https://github.com/AyushDocs/AeroSql',
-        result: '~0.22 ms indexed lookups at 1M rows — ~2,300× faster than a full scan; 107 tests',
+        result: '~0.22 ms indexed lookups at 1M rows, ~2,300× faster than a full scan; 107 tests',
       },
       {
         title: 'RedisImpl',
@@ -182,13 +182,13 @@ const structuredData = [
       {
         title: 'RateLimiter',
         description:
-          'A production-ready rate limiter service in Spring Boot with four algorithms — fixed window, sliding window, token bucket and leaky bucket — in both local (in-memory) and distributed (Redis-backed) modes, wired as an HTTP interceptor.',
+          'A production-ready rate limiter service in Spring Boot with four algorithms: fixed window, sliding window, token bucket and leaky bucket, in both local (in-memory) and distributed (Redis-backed) modes, wired as an HTTP interceptor.',
         tags: ['Spring Boot', 'Redis', 'Java'],
         href: 'https://github.com/AyushDocs/RateLimiter',
         result: 'LRU-bounded key tracking with IP, header or query-param key sources',
       },
       {
-        title: 'Bharosa — Pharma Supply-Chain Tracing',
+        title: 'Bharosa: Pharma Supply-Chain Tracing',
         description:
           'A blockchain-based dApp for tracing pharmaceutical batches from manufacturer to pharmacy: Solidity + Foundry contracts with role-based access, a React + wagmi frontend, and a Spring Boot + Web3j backend indexer that polls chain events into SQLite and serves a REST API.',
         tags: ['Solidity', 'Foundry', 'Spring Boot', 'Web3j'],
@@ -196,7 +196,7 @@ const structuredData = [
         result: 'Roles for manufacturer, distributor, pharmacy, regulator and auditor',
       },
       {
-        title: 'SPAD Simulator Showcase — IIT Delhi',
+        title: 'SPAD Simulator Showcase, IIT Delhi',
         description:
           'Public showcase of a 1D SAGCM InGaAs/InP SPAD simulator built at IIT Delhi: nonlinear Poisson solver (Newton–Raphson, tridiagonal Jacobian), impact-ionization and dark-current modelling, with plots and a full report.',
         tags: ['Python', 'NumPy', 'SciPy', 'Research'],
@@ -216,7 +216,7 @@ const structuredData = [
   <Features3
     id="skills"
     title="Skills"
-    subtitle="From the resume: languages, backend and testing, tools/cloud, core CS, blockchain — plus the achievements behind them."
+    subtitle="From the resume: languages, backend and testing, tools/cloud, core CS, blockchain, plus the achievements behind them."
     columns={3}
     defaultIcon="tabler:point-filled"
     items={[
@@ -290,7 +290,7 @@ const structuredData = [
   >
     <Fragment slot="title">Open to Summer 2027 SWE internships</Fragment>
     <Fragment slot="subtitle">
-      Backend, systems or distributed-systems roles — or just talk shop about databases, Redis internals and Layer-2
+      Backend, systems or distributed-systems roles, or just talk shop about databases, Redis internals and Layer-2
       payments. The fastest way to reach me is email.
     </Fragment>
   </CallToAction>
