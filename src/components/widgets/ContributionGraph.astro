@@ -32,8 +32,11 @@ interface ContributionDay {
 let days: ContributionDay[] = [];
 try {
   const now = new Date();
-  const from = new Date(now.getTime() - 364 * 24 * 60 * 60 * 1000);
-  const url = `https://github.com/users/AyushDocs/contributions?from=${from.toISOString()}&to=${now.toISOString()}`;
+  const toDate = now.toISOString().slice(0, 10);
+  const from = new Date(now);
+  from.setUTCDate(from.getUTCDate() - 364);
+  const fromDate = from.toISOString().slice(0, 10);
+  const url = `https://github.com/users/AyushDocs/contributions?from=${fromDate}&to=${toDate}`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
   let html = '';
@@ -56,7 +59,9 @@ try {
     const date = /data-date="(\d{4}-\d{2}-\d{2})"/.exec(tag)?.[1];
     const level = /data-level="(\d)"/.exec(tag)?.[1];
     const cellId = /id="(contribution-day-component-[^"]+)"/.exec(tag)?.[1];
-    if (date && level) days.push({ date, level: Number(level), count: cellId ? (counts.get(cellId) ?? 0) : 0 });
+    if (date && date >= fromDate && date <= toDate && level) {
+      days.push({ date, level: Number(level), count: cellId ? (counts.get(cellId) ?? 0) : 0 });
+    }
   }
   days.sort((a, b) => a.date.localeCompare(b.date));
 } catch {
@@ -87,7 +92,7 @@ const levelClasses = [
       <div class="overflow-x-auto pb-2">
         <div
           role="img"
-          aria-label={`${total.toLocaleString()} GitHub contributions in the last year`}
+          aria-label={`${total.toLocaleString()} GitHub contributions in the last 365 days`}
           class="mx-auto grid w-max grid-flow-col grid-rows-7 gap-[3px]"
         >
           {Array.from({ length: offset }).map(() => (
@@ -103,7 +108,7 @@ const levelClasses = [
       </div>
 
       <div class="mx-auto mt-3 flex w-max max-w-full items-center justify-between gap-4 text-xs text-muted">
-        <span>{total.toLocaleString()} contributions in the last year</span>
+        <span>{total.toLocaleString()} contributions in the last 365 days</span>
         <span class="flex items-center gap-1.5">
           Less
           {levelClasses.map((levelClass) => (
