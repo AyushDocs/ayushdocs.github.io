@@ -69,7 +69,42 @@ const {
         ))}
       </div>
 
-      <div class:list={['flex justify-center', linkedinPosts.length > 0 ? 'mt-10' : 'mt-2']}>
+      {linkedinPosts.length === 0 && (
+        <div class="flex justify-center">
+          <article class="w-full max-w-[640px] rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <header class="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brick-ember to-amber-flame text-sm font-bold text-white"
+              >
+                AD
+              </span>
+              <div>
+                <p class="font-semibold text-heading">
+                  <a
+                    href={LINKEDIN_PROFILE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-primary hover:underline"
+                  >
+                    Ayush Dubey
+                  </a>
+                </p>
+                <p class="text-sm text-muted">CS Undergraduate at PEC Chandigarh '28 · Backend and Systems</p>
+                <p class="flex items-center gap-1 text-sm text-muted">
+                  <Icon name="tabler:map-pin" class="h-4 w-4" />
+                  Chandigarh, India
+                </p>
+              </div>
+            </header>
+            <p class="mt-4 text-pretty text-default">
+              I post about backend systems, projects I build from scratch, and internship updates.
+            </p>
+          </article>
+        </div>
+      )}
+
+      <div class:list={['flex justify-center', linkedinPosts.length > 0 ? 'mt-10' : 'mt-8']}>
         <Button
           variant="primary"
           text="See all posts on LinkedIn"
