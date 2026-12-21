@@ -1,7 +1,8 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import Features2 from '~/components/widgets/Features2.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { Icon } from 'astro-icon/components';
 import { getAsset } from '~/utils/permalinks';
 
 const metadata = {
@@ -13,41 +14,106 @@ const metadata = {
 <Layout metadata={metadata}>
   <HeroText title="Contact" />
 
-  <Features2
-    title="Reach me directly"
-    subtitle="Based in Chandigarh, open to remote or hybrid roles. Email is the fastest way to reach me."
-    columns={2}
-    items={[
-      {
-        title: 'Email',
-        description: 'ayushalokdubey@gmail.com. For internship opportunities, referrals and project questions.',
-        icon: 'tabler:mail',
-        href: 'mailto:ayushalokdubey@gmail.com',
-      },
-      {
-        title: 'GitHub',
-        description: 'github.com/AyushDocs',
-        icon: 'tabler:brand-github',
-        href: 'https://github.com/AyushDocs',
-      },
-      {
-        title: 'LinkedIn',
-        description: 'linkedin.com/in/ayushdocs',
-        icon: 'tabler:brand-linkedin',
-        href: 'https://www.linkedin.com/in/ayushdocs',
-      },
-      {
-        title: 'LeetCode',
-        description: 'leetcode.com/u/ayushdocs: ~350 problems solved in C++.',
-        icon: 'tabler:brand-leetcode',
-        href: 'https://leetcode.com/u/ayushdocs',
-      },
-      {
-        title: 'Resume',
-        description: 'One-page PDF: experience at RohIndia and IIT Delhi, featured projects and skills.',
-        icon: 'tabler:download',
-        href: getAsset('/AyushDubey.pdf'),
-      },
-    ]}
-  />
+  <WidgetWrapper id="contact-methods" containerClass="max-w-5xl mx-auto">
+    <p class="mb-6 text-center text-muted">Based in Chandigarh; open to remote or hybrid roles.</p>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <article
+        class="flex flex-col rounded-lg border border-gray-300 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900 md:col-span-2"
+      >
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <Icon name="tabler:mail" class="mb-3 h-8 w-8 text-primary" />
+            <h2 class="text-xl font-bold text-heading">Email</h2>
+            <p class="mt-2 text-muted">ayushalokdubey@gmail.com</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a class="btn-primary" href="mailto:ayushalokdubey@gmail.com">Email me</a>
+            <button id="copy-email" class="btn-secondary" type="button" data-email="ayushalokdubey@gmail.com">
+              Copy address
+            </button>
+          </div>
+        </div>
+        <p id="copy-email-status" class="mt-3 min-h-5 text-sm text-muted" role="status" aria-live="polite"></p>
+      </article>
+
+      <a
+        class="flex h-full flex-col rounded-lg border border-gray-300 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+        href="https://github.com/AyushDocs"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="tabler:brand-github" class="mb-3 h-8 w-8 text-primary" />
+        <h2 class="text-xl font-bold text-heading">GitHub</h2>
+        <p class="mt-2 text-muted">AeroSQL, RedisImpl and other projects.</p>
+      </a>
+
+      <a
+        class="flex h-full flex-col rounded-lg border border-gray-300 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+        href="https://www.linkedin.com/in/ayushdocs"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="tabler:brand-linkedin" class="mb-3 h-8 w-8 text-primary" />
+        <h2 class="text-xl font-bold text-heading">LinkedIn</h2>
+        <p class="mt-2 text-muted">Professional profile and contact details.</p>
+      </a>
+
+      <a
+        class="flex h-full flex-col rounded-lg border border-gray-300 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+        href="https://leetcode.com/u/ayushdocs"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="tabler:brand-leetcode" class="mb-3 h-8 w-8 text-primary" />
+        <h2 class="text-xl font-bold text-heading">LeetCode</h2>
+        <p class="mt-2 text-muted">About 350 problems solved in C++.</p>
+      </a>
+
+      <a
+        class="flex h-full flex-col rounded-lg border border-gray-300 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+        href={getAsset('/AyushDubey.pdf')}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="tabler:download" class="mb-3 h-8 w-8 text-primary" />
+        <h2 class="text-xl font-bold text-heading">Resume</h2>
+        <p class="mt-2 text-muted">Experience, featured projects and skills.</p>
+      </a>
+    </div>
+  </WidgetWrapper>
+
+  <script>
+    const bindCopyEmail = () => {
+      const button = document.getElementById('copy-email');
+      const status = document.getElementById('copy-email-status');
+
+      if (!(button instanceof HTMLButtonElement) || !status || button.dataset.copyBound) return;
+      button.dataset.copyBound = 'true';
+
+      const email = button.dataset.email;
+      if (!email) {
+        status.textContent = 'Email address is unavailable.';
+        return;
+      }
+
+      button.addEventListener('click', async () => {
+        if (!navigator.clipboard?.writeText) {
+          status.textContent = 'Clipboard access is unavailable. Select and copy the email address above.';
+          return;
+        }
+
+        try {
+          await navigator.clipboard.writeText(email);
+          status.textContent = 'Email address copied.';
+        } catch (error) {
+          console.error('Could not copy the email address.', error);
+          status.textContent = 'Copy failed. Select and copy the email address above.';
+        }
+      });
+    };
+
+    bindCopyEmail();
+    document.addEventListener('astro:page-load', bindCopyEmail);
+  </script>
 </Layout>
