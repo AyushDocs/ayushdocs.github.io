@@ -15,6 +15,11 @@ metadata:
     follow: true
   openGraph:
     site_name: Ayush Dubey
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+        alt: 'Ayush Dubey: Backend and Systems Engineer'
     type: website
   twitter:
     cardType: summary_large_image
