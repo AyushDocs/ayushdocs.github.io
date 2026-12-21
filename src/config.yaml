@@ -9,7 +9,7 @@ metadata:
   title:
     default: Ayush Dubey
     template: '%s | Ayush Dubey'
-  description: 'Ayush Dubey, backend-focused CS undergraduate at PEC Chandigarh (2028), seeking Summer 2027 SWE internships. Builds database, Redis and distributed systems from scratch.'
+  description: 'Ayush Dubey builds databases and servers from scratch and is seeking a Summer 2027 backend internship.'
   robots:
     index: true
     follow: true
