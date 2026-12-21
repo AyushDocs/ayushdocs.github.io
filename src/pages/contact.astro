@@ -1,81 +1,70 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import ContactUs from '~/components/widgets/Contact.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { getAsset } from '~/utils/permalinks';
 
 const metadata = {
   title: 'Contact',
   description:
-    'Contact page demo built with AstroWind: a form, contact details and support links in one accessible layout.',
+    'Contact Ayush Dubey — email, GitHub, LinkedIn and LeetCode. Open to Summer 2027 SWE internships. Based in Chandigarh, India.',
 };
 ---
 
 <Layout metadata={metadata}>
-  <!-- HeroText Widget ******************* -->
-
   <HeroText tagline="Contact" title="Let's Connect!" />
 
-  <ContactUs
-    id="form"
-    title="Drop us a message today!"
-    subtitle="For quicker answers, explore our FAQs section. You may find the solution you're looking  for right there! If not, our support team is delighted to help you."
-    inputs={[
-      {
-        type: 'text',
-        name: 'name',
-        label: 'Name',
-      },
-      {
-        type: 'email',
-        name: 'email',
-        label: 'Email',
-      },
-    ]}
-    textarea={{
-      label: 'Message',
-    }}
-    disclaimer={{
-      label:
-        'By submitting this contact form, you acknowledge and agree to the collection of your personal information.',
-    }}
-    description="Our support team typically responds within 24 business hours."
-  />
-
-  <!-- Features2 Widget ************** -->
-
   <Features2
-    title="We are here to help!"
+    title="Reach me directly"
+    subtitle="Email is fastest. I'm open to Summer 2027 SWE internships (backend / systems) and happy to talk about databases, distributed systems and blockchain payments research."
+    columns={2}
     items={[
       {
-        title: 'General support',
-        description: `Chat with us for inquiries related to account management, website navigation, payment issues, accessing purchased templates or general questions about the website's functionality.`,
-      },
-      {
-        title: 'Contact sales',
-        description:
-          'Chat with us for questions about purchases, customization options, licensing for commercial use, inquiries about specific template, etc.',
-      },
-      {
-        title: 'Technical support',
-        description:
-          'Chat with us when facing issues like template installation, problems editing difficulties, compatibility issues with software or download errors, or other technical challenges related to using the templates.',
-      },
-      {
-        title: 'Phone',
-        description: '+1 (234) 567-890',
-        icon: 'tabler:headset',
-      },
-      {
         title: 'Email',
-        description: 'contact@support.com',
+        description: 'ayushalokdubey@gmail.com — for internship opportunities, referrals and project questions.',
         icon: 'tabler:mail',
+        href: 'mailto:ayushalokdubey@gmail.com',
+      },
+      {
+        title: 'GitHub',
+        description: 'github.com/AyushDocs — AeroSQL, RedisImpl, RateLimiter, file_server and 80+ other repositories.',
+        icon: 'tabler:brand-github',
+        href: 'https://github.com/AyushDocs',
+      },
+      {
+        title: 'LinkedIn',
+        description: 'linkedin.com/in/ayushdocs',
+        icon: 'tabler:brand-linkedin',
+        href: 'https://www.linkedin.com/in/ayushdocs',
+      },
+      {
+        title: 'LeetCode',
+        description: 'leetcode.com/u/ayushdocs — ~350 problems solved in C++.',
+        icon: 'tabler:code',
+        href: 'https://leetcode.com/u/ayushdocs',
       },
       {
         title: 'Location',
-        description: '1234 Lorem Ipsum St, 12345, Miami, EEUU',
+        description: 'Chandigarh, India (PEC). Remote-friendly; previously on-site in Chandigarh and New Delhi.',
         icon: 'tabler:map-pin',
+      },
+      {
+        title: 'Resume',
+        description: 'One-page PDF — experience at RohIndia and IIT Delhi, featured projects and skills.',
+        icon: 'tabler:download',
+        href: getAsset('/resume.pdf'),
       },
     ]}
   />
+
+  <CallToAction
+    actions={[
+      { variant: 'primary', text: 'Email me', href: 'mailto:ayushalokdubey@gmail.com', icon: 'tabler:mail' },
+      { text: 'View projects', href: '/#projects', icon: 'tabler:arrow-right' },
+    ]}
+  >
+    <Fragment slot="title">Open to Summer 2027 SWE internships</Fragment>
+    <Fragment slot="subtitle">Backend and systems roles — I reply to email promptly.</Fragment>
+  </CallToAction>
 </Layout>
