@@ -2,7 +2,7 @@ import { getPermalink, getAsset, getBlogPermalink } from './utils/permalinks';
 
 export const headerData = {
   links: [
-    { text: 'About', href: getPermalink('/about') },
+    { text: 'About', href: getPermalink('/#about') },
     { text: 'Experience', href: getPermalink('/#experience') },
     { text: 'Projects', href: getPermalink('/#projects') },
     { text: 'Blog', href: getBlogPermalink() },
@@ -17,7 +17,7 @@ export const footerData = {
       title: 'Site',
       links: [
         { text: 'Home', href: getPermalink('/') },
-        { text: 'About', href: getPermalink('/about') },
+        { text: 'About', href: getPermalink('/#about') },
         { text: 'Projects', href: getPermalink('/#projects') },
         { text: 'Blog', href: getBlogPermalink() },
         { text: 'Contact', href: getPermalink('/contact') },
