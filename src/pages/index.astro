@@ -122,10 +122,10 @@ const structuredData = [
       {
         title: 'RedisImpl',
         description: `<ul class="list-disc space-y-1.5 pl-5">
-          <li><strong class="font-semibold text-heading">Networking:</strong> Redis-compatible server on a single-threaded NIO event loop. Per-client frame buffers reassemble fragmented and pipelined RESP commands, with size caps so a bad client can’t crash the server.</li>
-          <li><strong class="font-semibold text-heading">Persistence:</strong> AOF stored as raw RESP, with absolute expiry deadlines. Startup prefers the AOF, and a truncated or corrupt file fails loudly instead of silently loading older data. RDB files cross-checked against real Redis 8 in both directions.</li>
+          <li><strong class="font-semibold text-heading">Networking:</strong> Redis-compatible server on a single-threaded NIO event loop.</li>
+          <li><strong class="font-semibold text-heading">Persistence:</strong> AOF stored as raw RESP, with absolute expiry deadlines. RDB files cross-checked against real Redis 8 in both directions.</li>
           <li><strong class="font-semibold text-heading">Replication:</strong> Full resync from an RDB snapshot with an atomic snapshot-to-stream handover, tested with continuous INCR during sync.</li>
-          <li><strong class="font-semibold text-heading">Performance:</strong> Profiled with JFR and strace, then fixed the bottlenecks it found: one write per reply, reflection-based validation and per-request logging.</li>
+          <li><strong class="font-semibold text-heading">Performance:</strong> Profiled with JFR and strace, then fixed the bottlenecks it found.</li>
         </ul>`,
         tags: ['Java 21', 'NIO'],
         href: 'https://github.com/AyushDocs/RedisImpl#benchmark',
@@ -197,17 +197,6 @@ const structuredData = [
     subtitle="Backend engineering at RohIndia and Eatloop, research at IIT Delhi, and a blockchain retail-payments design project."
     items={[
       {
-        date: 'Ongoing',
-        title: 'Honours Project: Blockchain Retail Payment Design',
-        description: `<ul class="list-disc space-y-1.5 pl-5">
-          <li><strong class="font-semibold text-heading">Design:</strong> Layer-2 retail-payments system using Solidity smart contracts and zero-knowledge proofs.</li>
-          <li><strong class="font-semibold text-heading">Completed:</strong> System architecture and first-semester research report.</li>
-          <li><strong class="font-semibold text-heading">Advisor:</strong> Dr. Mamta Dabra, PEC.</li>
-        </ul>`,
-        icon: 'tabler:link',
-        highlight: true,
-      },
-      {
         date: 'Aug 2025 – Aug 2026',
         title: `Backend Engineering Intern, <a href="https://rohindia.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">RohIndia</a>, Chandigarh`,
         description: `<ul class="list-disc space-y-1.5 pl-5">
@@ -216,6 +205,17 @@ const structuredData = [
           <li><strong class="font-semibold text-heading">Schedule:</strong> On-site in Chandigarh; part-time remote evenings in Jun–Jul 2026 during the IIT Delhi internship.</li>
         </ul>`,
         icon: 'tabler:briefcase',
+        highlight: true,
+      },
+      {
+        date: 'Ongoing',
+        title: 'Honours Project: Blockchain Retail Payment Design',
+        description: `<ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-heading">Design:</strong> Layer-2 retail-payments system using Solidity smart contracts and zero-knowledge proofs.</li>
+          <li><strong class="font-semibold text-heading">Completed:</strong> System architecture and first-semester research report.</li>
+          <li><strong class="font-semibold text-heading">Advisor:</strong> Dr. Mamta Dabra, PEC.</li>
+        </ul>`,
+        icon: 'tabler:link',
       },
       {
         date: 'Jun 2026 – Jul 2026',
@@ -239,9 +239,10 @@ const structuredData = [
         icon: 'tabler:server',
       },
       {
+        date: '2025',
         title: 'ACM Student Chapter, PEC: Member to Executive Body',
         description: `<ul class="list-disc space-y-1.5 pl-5">
-          <li><strong class="font-semibold text-heading">Certificate service:</strong> Generated certificates for 800 participants at the latest ACM hackathon; Gmail rate limits made delivery take about an hour.</li>
+          <li><strong class="font-semibold text-heading">Certificate service:</strong> Generated certificates for 800 participants at the 2025 ACM hackathon; Gmail rate limits made delivery take about an hour.</li>
           <li><strong class="font-semibold text-heading">Delivery:</strong> Added a retry pipeline for reliable email delivery.</li>
           <li><strong class="font-semibold text-heading">Achievement:</strong> 3rd place, ACM CSS Ideathon (2025).</li>
         </ul>`,
