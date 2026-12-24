@@ -73,7 +73,7 @@ try {
   }
 
   leetcodeStats = { total, easy, medium, hard };
-  leetcodeStatsUpdatedAt = new Date().toISOString().slice(0, 10);
+  leetcodeStatsUpdatedAt = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 } catch (error) {
   console.warn('Could not refresh LeetCode stats during this build.', error);
 }
@@ -128,7 +128,7 @@ const metadata = {
       >
         <Icon name="tabler:brand-linkedin" class="mb-3 h-8 w-8 text-primary" />
         <h2 class="text-xl font-bold text-heading">LinkedIn</h2>
-        <p class="mt-2 text-muted">Professional profile and contact details.</p>
+        <p class="mt-2 text-muted">Work history and recommendations.</p>
       </a>
 
       <a
@@ -146,7 +146,7 @@ const metadata = {
               <p class="mt-1 text-sm text-muted">
                 Easy {leetcodeStats.easy} · Medium {leetcodeStats.medium} · Hard {leetcodeStats.hard}
               </p>
-              <p class="mt-2 text-xs text-muted">Updated {leetcodeStatsUpdatedAt}</p>
+              <p class="mt-2 text-xs text-muted">As of {leetcodeStatsUpdatedAt}</p>
             </>
           ) : (
             <p class="mt-2 text-muted">

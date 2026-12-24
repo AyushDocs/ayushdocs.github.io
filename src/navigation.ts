@@ -23,15 +23,6 @@ export const footerData = {
         { text: 'Contact', href: getPermalink('/contact') },
       ],
     },
-    {
-      title: 'Elsewhere',
-      links: [
-        { text: 'GitHub', href: 'https://github.com/AyushDocs' },
-        { text: 'LinkedIn', href: 'https://www.linkedin.com/in/ayushdocs' },
-        { text: 'LeetCode', href: 'https://leetcode.com/u/ayushdocs' },
-        { text: 'Resume (PDF)', href: getAsset('/AyushDubey.pdf') },
-      ],
-    },
   ],
   secondaryLinks: [{ text: 'Chandigarh, India', href: getPermalink('/contact') }],
   socialLinks: [

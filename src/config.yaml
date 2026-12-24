@@ -9,7 +9,7 @@ metadata:
   title:
     default: Ayush Dubey
     template: '%s | Ayush Dubey'
-  description: 'Ayush Dubey builds databases and servers from scratch and is seeking a Summer 2027 backend internship.'
+  description: 'Ayush Dubey builds databases and servers from scratch and is seeking a Summer 2027 SWE internship.'
   robots:
     index: true
     follow: true
