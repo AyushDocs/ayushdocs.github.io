@@ -125,7 +125,7 @@ const structuredData = [
           <li><strong class="font-semibold text-heading">Networking:</strong> Redis-compatible server on a single-threaded NIO event loop.</li>
           <li><strong class="font-semibold text-heading">Persistence:</strong> AOF stored as raw RESP, with absolute expiry deadlines. RDB files cross-checked against real Redis 8 in both directions.</li>
           <li><strong class="font-semibold text-heading">Replication:</strong> Full resync from an RDB snapshot with an atomic snapshot-to-stream handover, tested with continuous INCR during sync.</li>
-          <li><strong class="font-semibold text-heading">Performance:</strong> Profiled with JFR and strace, then fixed the bottlenecks it found.</li>
+          <li><strong class="font-semibold text-heading">Performance:</strong> Profiling showed one write per reply; batching replies gave 3–5× throughput.</li>
         </ul>`,
         tags: ['Java 21', 'NIO'],
         href: 'https://github.com/AyushDocs/RedisImpl#benchmark',
@@ -201,21 +201,11 @@ const structuredData = [
         title: `Backend Engineering Intern, <a href="https://rohindia.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">RohIndia</a>, Chandigarh`,
         description: `<ul class="list-disc space-y-1.5 pl-5">
           <li><strong class="font-semibold text-heading">CI/CD:</strong> Cut build time by 52% (3m17s to 1m35s) and deployment downtime by 18% during uploads and restarts.</li>
-          <li><strong class="font-semibold text-heading">APIs:</strong> Built about 100 authenticated and validated HTTP endpoints across 15–20 magazine, fashion and AI products.</li>
+          <li><strong class="font-semibold text-heading">APIs:</strong> Built about 100 authenticated and validated HTTP endpoints across 18 magazine, fashion and AI products.</li>
           <li><strong class="font-semibold text-heading">Schedule:</strong> On-site in Chandigarh; part-time remote evenings in Jun–Jul 2026 during the IIT Delhi internship.</li>
         </ul>`,
         icon: 'tabler:briefcase',
         highlight: true,
-      },
-      {
-        date: 'Ongoing',
-        title: 'Honours Project: Blockchain Retail Payment Design',
-        description: `<ul class="list-disc space-y-1.5 pl-5">
-          <li><strong class="font-semibold text-heading">Design:</strong> Layer-2 retail-payments system using Solidity smart contracts and zero-knowledge proofs.</li>
-          <li><strong class="font-semibold text-heading">Completed:</strong> System architecture and first-semester research report.</li>
-          <li><strong class="font-semibold text-heading">Advisor:</strong> Dr. Mamta Dabra, PEC.</li>
-        </ul>`,
-        icon: 'tabler:link',
       },
       {
         date: 'Jun 2026 – Jul 2026',
@@ -247,6 +237,16 @@ const structuredData = [
           <li><strong class="font-semibold text-heading">Achievement:</strong> 3rd place, ACM CSS Ideathon (2025).</li>
         </ul>`,
         icon: 'tabler:award',
+      },
+      {
+        date: 'Ongoing',
+        title: 'Honours Project: Blockchain Retail Payment Design',
+        description: `<ul class="list-disc space-y-1.5 pl-5">
+          <li><strong class="font-semibold text-heading">Design:</strong> Layer-2 retail-payments system using Solidity smart contracts and zero-knowledge proofs.</li>
+          <li><strong class="font-semibold text-heading">Completed:</strong> System architecture and first-semester research report.</li>
+          <li><strong class="font-semibold text-heading">Advisor:</strong> Dr. Mamta Dabra, PEC.</li>
+        </ul>`,
+        icon: 'tabler:link',
       },
     ]}
   />
