@@ -117,18 +117,21 @@ const structuredData = [
         </ul>`,
         tags: ['Java 21', 'B+tree'],
         href: 'https://github.com/AyushDocs/AeroSql',
-        result: '107 tests cover parsing, B-tree writes and database recovery; ~0.22 ms at 1M rows',
+        result: '~0.22 ms median indexed point lookup (WHERE k = ?) at 1M rows, vs ~519 ms full scan',
       },
       {
         title: 'RedisImpl',
         description: `<ul class="list-disc space-y-1.5 pl-5">
-          <li><strong class="font-semibold text-heading">Networking:</strong> Redis-compatible server on a non-blocking Java NIO event loop.</li>
-          <li><strong class="font-semibold text-heading">Persistence:</strong> Supports AOF and RDB; startup selects the newer non-empty source.</li>
-          <li><strong class="font-semibold text-heading">Hard problem:</strong> Full replica sync seeds from an RDB snapshot before streaming updates.</li>
+          <li><strong class="font-semibold text-heading">Networking:</strong> Redis-compatible server on a single-threaded NIO event loop. Per-client frame buffers reassemble fragmented and pipelined RESP commands, with size caps so a bad client can’t crash the server.</li>
+          <li><strong class="font-semibold text-heading">Persistence:</strong> AOF stored as raw RESP, with absolute expiry deadlines. Startup prefers the AOF, and a truncated or corrupt file fails loudly instead of silently loading older data. RDB files cross-checked against real Redis 8 in both directions.</li>
+          <li><strong class="font-semibold text-heading">Replication:</strong> Full resync from an RDB snapshot with an atomic snapshot-to-stream handover, tested with continuous INCR during sync.</li>
+          <li><strong class="font-semibold text-heading">Performance:</strong> Profiled with JFR and strace, then fixed the bottlenecks it found: one write per reply, reflection-based validation and per-request logging.</li>
         </ul>`,
-        tags: ['Java', 'NIO'],
-        href: 'https://github.com/AyushDocs/RedisImpl',
-        result: 'Verified against the real redis-cli',
+        tags: ['Java 21', 'NIO'],
+        href: 'https://github.com/AyushDocs/RedisImpl#benchmark',
+        linkText: 'Benchmarks in the README',
+        result:
+          '~65% of Redis SET and ~85% of GET throughput (redis-benchmark, pipelined, same machine, both with AOF everysec)',
       },
     ]}
   />
@@ -174,9 +177,7 @@ const structuredData = [
     >
       Browse all repositories on GitHub
     </a>
-  </p>
-  <p class="mx-auto mt-8 max-w-6xl px-6 text-center text-sm text-muted">
-    Quantum side project:{' '}
+    {' · Quantum side project: '}
     <a
       href="https://ayushdocs.github.io/Ayush-Quantum-Adventure/"
       class="font-medium text-primary hover:underline"
@@ -241,7 +242,7 @@ const structuredData = [
         title: 'ACM Student Chapter, PEC: Member to Executive Body',
         description: `<ul class="list-disc space-y-1.5 pl-5">
           <li><strong class="font-semibold text-heading">Certificate service:</strong> Generated certificates for 800 participants at the latest ACM hackathon; Gmail rate limits made delivery take about an hour.</li>
-          <li><strong class="font-semibold text-heading">Delivery:</strong> Added a retry pipeline and idempotent processing for reliable email delivery.</li>
+          <li><strong class="font-semibold text-heading">Delivery:</strong> Added a retry pipeline for reliable email delivery.</li>
           <li><strong class="font-semibold text-heading">Achievement:</strong> 3rd place, ACM CSS Ideathon (2025).</li>
         </ul>`,
         icon: 'tabler:award',
