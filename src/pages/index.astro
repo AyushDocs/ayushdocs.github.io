@@ -10,7 +10,10 @@ import ContributionGraph from '~/components/widgets/ContributionGraph.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, I18N } from 'astrowind:config';
 import { getAsset } from '~/utils/permalinks';
+import acmLogo from '~/assets/images/acm-logo.jpeg';
+import pecLogo from '~/assets/images/pec-logo.jpg';
 import qmdLogo from '~/assets/images/qmd-logo.png';
+import rcsLogo from '~/assets/images/rcs-logo.jpeg';
 
 const metadata = {
   title: 'Ayush Dubey: Backend & Systems Engineer',
@@ -207,6 +210,7 @@ const structuredData = [
         </ul>`,
         icon: 'tabler:briefcase',
         highlight: true,
+        image: `<img src="${rcsLogo.src}" alt="RohIndia logo" class="mt-4 h-10 w-auto rounded" loading="lazy" />`,
       },
       {
         date: 'Jun 2026 – Jul 2026',
@@ -238,6 +242,7 @@ const structuredData = [
           <li><strong class="font-semibold text-heading">Achievement:</strong> 3rd place, ACM CSS Ideathon (2025).</li>
         </ul>`,
         icon: 'tabler:award',
+        image: `<img src="${acmLogo.src}" alt="ACM Student Chapter PEC logo" class="mt-4 h-12 w-auto" loading="lazy" />`,
       },
       {
         date: 'Ongoing',
@@ -299,7 +304,8 @@ const structuredData = [
     items={[
       {
         title: 'B.Tech, Computer Science & Engineering',
-        description: `<strong class="font-semibold text-heading">Punjab Engineering College (PEC), Chandigarh</strong>
+        description: `<img src="${pecLogo.src}" alt="Punjab Engineering College logo" class="mb-3 h-12 w-auto" loading="lazy" />
+          <strong class="font-semibold text-heading">Punjab Engineering College (PEC), Chandigarh</strong>
           <ul class="mt-2 list-disc space-y-1 pl-5">
             <li><strong class="font-semibold">Expected:</strong> 2028</li>
             <li><strong class="font-semibold">CGPA:</strong> 8.78</li>
