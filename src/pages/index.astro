@@ -67,7 +67,7 @@ const structuredData = [
       I build databases and servers from scratch. Seeking a Summer 2027 SWE internship.
       <br />
       <span class="mt-5 block text-base">Current focus: </span>
-      <span class="sr-only">B+tree storage, non-blocking I/O, server replication and numerical simulation.</span>
+      <span class="sr-only">B+tree storage, non-blocking I/O, server replication and recovery/fuzz testing.</span>
       <span aria-hidden="true">
         <span id="typewriter" class="font-semibold text-primary">B+tree storage</span><span
           class="ml-0.5 inline-block h-[1em] w-[2px] motion-safe:animate-pulse bg-primary align-[-0.12em]"></span>
@@ -111,13 +111,14 @@ const structuredData = [
       {
         title: 'AeroSQL',
         description: `<ul class="list-disc space-y-1.5 pl-5">
-          <li><strong class="font-semibold text-heading">Format:</strong> Reads SQLite-format .db files.</li>
-          <li><strong class="font-semibold text-heading">Internals:</strong> B+tree storage, SQL parser and mmap I/O.</li>
-          <li><strong class="font-semibold text-heading">Hard problem:</strong> Recover malformed databases by repairing headers, inferring page size and rebuilding salvageable sqlite_master metadata.</li>
+          <li><strong class="font-semibold text-heading">Storage:</strong> Reads and writes real SQLite database files (page headers, varints, table/index B-trees, overflow pages) with a persistent freelist; verified against the real sqlite3 binary (PRAGMA integrity_check) in CI.</li>
+          <li><strong class="font-semibold text-heading">Recovery:</strong> <code>--recover</code> infers page size, rebuilds salvageable <code>sqlite_master</code> metadata, and salvages rows into <code>lost_and_found</code>; evaluated with a seeded fuzz harness (4 seeds × 500 corruptions, 0 failures) and compared with <code>sqlite3 .recover</code>.</li>
+          <li><strong class="font-semibold text-heading">Limits:</strong> SQL subset only (no joins, transactions, or WAL); two documented recovery edge cases.</li>
         </ul>`,
         tags: ['Java 21', 'B+tree'],
         href: 'https://github.com/AyushDocs/AeroSql',
-        result: '~0.22 ms median indexed point lookup (WHERE k = ?) at 1M rows, vs ~519 ms full scan',
+        result:
+          'Indexed point lookup (WHERE k = ?) at 1M rows: 0.22 ms median (SQLite 0.016 ms, in-process, same file); full scan 519 ms',
       },
       {
         title: 'RedisImpl',
@@ -274,8 +275,8 @@ const structuredData = [
         description: 'Spring Boot, Node.js, REST APIs, PostgreSQL, SQLite, JUnit, Spring MockMvc, Jest, TDD.',
       },
       {
-        title: 'Tools, cloud & ML',
-        description: 'Git, Docker, AWS, GitHub Actions (CI/CD), PyTorch.',
+        title: 'Tools & CI/CD',
+        description: 'Git, Docker, GitHub Actions (CI/CD).',
       },
       {
         title: 'Core CS',
@@ -339,7 +340,7 @@ const structuredData = [
 
       window.clearTimeout(typewriterTimer);
       activeTypewriter = typewriterEl;
-      const phrases = ['B+tree storage', 'non-blocking I/O', 'server replication', 'numerical simulation'];
+      const phrases = ['B+tree storage', 'non-blocking I/O', 'server replication', 'recovery/fuzz testing'];
       let phraseIndex = 0;
       let charIndex = phrases[0].length;
       let deleting = true;
