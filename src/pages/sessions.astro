@@ -1,0 +1,88 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import { Icon } from 'astro-icon/components';
+
+const metadata = {
+  title: 'Sessions',
+  description: 'Technical sessions and workshops conducted by Ayush Dubey.',
+};
+
+const groups = [
+  {
+    title: 'PEC ACM Student Chapter',
+    subtitle: 'Sessions and workshops conducted at Punjab Engineering College.',
+    items: [
+      {
+        title: 'Deployment: VM, Domain & HTTPS',
+        date: '22 Dec 2026',
+        role: 'Organizer',
+        details: ['Co-organized with Kanavpreet Singh.', 'Participants: ~15.'],
+      },
+      {
+        title: 'From Local Host to Cloud',
+        date: '13 Nov 2026',
+        role: 'Organizer',
+        details: ['Online session (9:00 PM).', 'Co-organized with Vedant Angra.', 'Participants: ~30.'],
+      },
+      {
+        title: 'ML: Model Training Session',
+        date: '21 Oct 2026',
+        role: 'Organizer',
+        details: ['Venue: L1, PEC (5:00 PM–6:30 PM).', 'Participants: 30.'],
+      },
+      {
+        title: 'ML Kickstart: Core Models & Kaggle',
+        date: '16 Sep 2026',
+        role: 'Organizer',
+        details: ['Venue: L21, PEC (5:00 PM–7:00 PM).', 'Participants: 63.'],
+      },
+      {
+        title: 'Intro to Cybersecurity & Linux',
+        date: '10 Sep 2026',
+        role: 'Organizer',
+        details: ['Venue: L21, PEC (5:30 PM–7:00 PM).', 'Participants: 59.'],
+      },
+      {
+        title: 'Mastering NumPy & Pandas',
+        date: '4 Nov 2025',
+        role: 'Presenter',
+        details: ['Venue: L21, PEC (5:00 PM–7:00 PM).', 'Co-presented with Vaibhav.', 'Participants: 25.'],
+      },
+    ],
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <HeroText title="Sessions" subtitle="Workshops and technical sessions I’ve organized or presented." />
+
+  {
+    groups.map((group) => (
+      <WidgetWrapper containerClass="max-w-5xl mx-auto">
+        <Headline title={group.title} subtitle={group.subtitle} tagline="Workshops & sessions" />
+        <ul class="grid gap-4 md:grid-cols-2 list-none">
+          {group.items.map((item) => (
+            <li class="rounded-lg border border-gray-300 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <p class="text-sm font-semibold uppercase tracking-wide text-primary">{item.date}</p>
+                <span class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-muted dark:bg-slate-800">
+                  <Icon name="tabler:user" class="h-3.5 w-3.5" />
+                  {item.role}
+                </span>
+              </div>
+              <h2 class="mt-2 text-xl font-bold text-heading">{item.title}</h2>
+              <ul class="mt-3 space-y-1.5 text-muted">
+                {item.details.map((detail) => (
+                  <li>{detail}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </WidgetWrapper>
+    ))
+  }
+</Layout>
