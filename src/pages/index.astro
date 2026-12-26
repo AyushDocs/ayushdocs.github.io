@@ -36,7 +36,7 @@ const structuredData = [
     name: 'Ayush Dubey',
     url: SITE?.site,
     email: 'mailto:ayushalokdubey@gmail.com',
-    address: { '@type': 'PostalAddress', addressLocality: 'Chandigarh', addressCountry: 'IN' },
+    address: { '@type': 'PostalAddress', addressCountry: 'IN' },
     alumniOf: { '@type': 'Organization', name: 'Punjab Engineering College (PEC), Chandigarh' },
     sameAs: [
       'https://github.com/AyushDocs',
@@ -52,7 +52,7 @@ const structuredData = [
 
   <Hero
     id="hero"
-    tagline="Chandigarh, India · Open to remote or hybrid"
+    tagline="India (IST) · Open to remote or hybrid"
     actions={[
       {
         variant: 'primary',
@@ -70,7 +70,9 @@ const structuredData = [
       I build databases and servers from scratch. Seeking a Summer 2027 SWE internship.
       <br />
       <span class="mt-5 block text-base">Current focus: </span>
-      <span class="sr-only">B+tree storage, non-blocking I/O, server replication and recovery/fuzz testing.</span>
+      <span class="sr-only"
+        >B+tree storage, non-blocking I/O, server replication, recovery/fuzz testing and numerical computation.</span
+      >
       <span aria-hidden="true">
         <span id="typewriter" class="font-semibold text-primary">B+tree storage</span><span
           class="ml-0.5 inline-block h-[1em] w-[2px] motion-safe:animate-pulse bg-primary align-[-0.12em]"></span>
@@ -114,14 +116,14 @@ const structuredData = [
       {
         title: 'AeroSQL',
         description: `<ul class="list-disc space-y-1.5 pl-5">
-          <li><strong class="font-semibold text-heading">Storage:</strong> Reads and writes real SQLite database files (page headers, varints, table/index B-trees, overflow pages) with a persistent freelist; verified against the real sqlite3 binary (PRAGMA integrity_check) in CI.</li>
-          <li><strong class="font-semibold text-heading">Recovery:</strong> <code>--recover</code> infers page size, rebuilds salvageable <code>sqlite_master</code> metadata, and salvages rows into <code>lost_and_found</code>; evaluated with a seeded fuzz harness (4 seeds × 500 corruptions, 0 failures) and compared with <code>sqlite3 .recover</code>.</li>
-          <li><strong class="font-semibold text-heading">Limits:</strong> SQL subset only (no joins, transactions, or WAL); two documented recovery edge cases.</li>
+          <li><strong class="font-semibold text-heading">Storage:</strong> Reads and writes real SQLite database files (B-trees, overflow pages) with a persistent freelist; verified against the real <code>sqlite3</code> binary (<code>PRAGMA integrity_check</code>) in CI.</li>
+          <li><strong class="font-semibold text-heading">Recovery:</strong> <code>--recover</code> infers page size and salvages rows into <code>lost_and_found</code>; seeded fuzz across several bases/seeds, with 2 documented salvage outputs rejected by SQLite (3 held-out seeds × 500 noIndex cases) and comparison with <code>sqlite3 .recover</code>.</li>
+          <li><strong class="font-semibold text-heading">Limits:</strong> SQL subset only (no joins, transactions, or WAL); recovery edge cases documented.</li>
         </ul>`,
         tags: ['Java 21', 'B+tree'],
         href: 'https://github.com/AyushDocs/AeroSql',
         result:
-          'Indexed point lookup (WHERE k = ?) at 1M rows: 0.22 ms median (SQLite 0.016 ms, in-process, same file); full scan 519 ms',
+          'About 0.2 ms median indexed lookup at 1M rows, about 14× slower than SQLite in-process (SQLite about 0.016 ms); full scan about 0.5 s',
       },
       {
         title: 'RedisImpl',
@@ -129,7 +131,7 @@ const structuredData = [
           <li><strong class="font-semibold text-heading">Networking:</strong> Redis-compatible server on a single-threaded NIO event loop.</li>
           <li><strong class="font-semibold text-heading">Persistence:</strong> AOF stored as raw RESP, with absolute expiry deadlines. RDB files cross-checked against real Redis 8 in both directions.</li>
           <li><strong class="font-semibold text-heading">Replication:</strong> Full resync from an RDB snapshot with an atomic snapshot-to-stream handover, tested with continuous INCR during sync.</li>
-          <li><strong class="font-semibold text-heading">Performance:</strong> Profiling showed one write per reply; batching replies gave 3–5× throughput.</li>
+          <li><strong class="font-semibold text-heading">Performance:</strong> Profiling showed one write per reply; batching replies gave 3–6× throughput.</li>
         </ul>`,
         tags: ['Java 21', 'NIO'],
         href: 'https://github.com/AyushDocs/RedisImpl#benchmark',
@@ -202,11 +204,11 @@ const structuredData = [
     items={[
       {
         date: 'Aug 2025 – Aug 2026',
-        title: `Backend Engineering Intern, <a href="https://rohindia.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">RohIndia</a>, Chandigarh`,
+        title: `Backend Engineering Intern, <a href="https://rohindia.com/" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">RohIndia</a>`,
         description: `<ul class="list-disc space-y-1.5 pl-5">
           <li><strong class="font-semibold text-heading">CI/CD:</strong> Cut build time by 52% (3m17s to 1m35s) and deployment downtime by 18% during uploads and restarts.</li>
           <li><strong class="font-semibold text-heading">APIs:</strong> Built about 100 authenticated and validated HTTP endpoints across 18 magazine, fashion and AI products.</li>
-          <li><strong class="font-semibold text-heading">Schedule:</strong> On-site in Chandigarh; part-time remote evenings in Jun–Jul 2026 during the IIT Delhi internship.</li>
+          <li><strong class="font-semibold text-heading">Schedule:</strong> On-site; part-time remote evenings in Jun–Jul 2026 during the IIT Delhi internship.</li>
         </ul>`,
         icon: 'tabler:briefcase',
         highlight: true,
@@ -280,8 +282,8 @@ const structuredData = [
         description: 'Spring Boot, Node.js, REST APIs, PostgreSQL, SQLite, JUnit, Spring MockMvc, Jest, TDD.',
       },
       {
-        title: 'Tools & CI/CD',
-        description: 'Git, Docker, GitHub Actions (CI/CD).',
+        title: 'Tools, cloud & ML',
+        description: 'Git, Docker, AWS, GitHub Actions (CI/CD), PyTorch.',
       },
       {
         title: 'Core CS',
@@ -346,7 +348,13 @@ const structuredData = [
 
       window.clearTimeout(typewriterTimer);
       activeTypewriter = typewriterEl;
-      const phrases = ['B+tree storage', 'non-blocking I/O', 'server replication', 'recovery/fuzz testing'];
+      const phrases = [
+        'B+tree storage',
+        'non-blocking I/O',
+        'server replication',
+        'recovery/fuzz testing',
+        'numerical computation',
+      ];
       let phraseIndex = 0;
       let charIndex = phrases[0].length;
       let deleting = true;
