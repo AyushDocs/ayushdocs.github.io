@@ -53,6 +53,25 @@ const groups = [
       },
     ],
   },
+  {
+    title: 'Quantum Learning Club (QLC), IIT Madras',
+    subtitle: 'Research and writing group activities at the Quantum Learning Community.',
+    links: [
+      { text: 'Website', href: 'https://qlc-site.vercel.app' },
+      { text: 'LinkedIn', href: 'https://www.linkedin.com/company/quantum-learning-community/posts/' },
+    ],
+    items: [
+      {
+        title: 'Matrices for Quantum Physics',
+        date: '2026',
+        role: 'Presenter',
+        details: [
+          'Session on matrices as part of the Basic Mathematics for Quantum Physics course.',
+          'Member, Research and Writing Group at QLC (IIT Madras).',
+        ],
+      },
+    ],
+  },
 ];
 ---
 
@@ -63,6 +82,21 @@ const groups = [
     groups.map((group) => (
       <WidgetWrapper containerClass="max-w-5xl mx-auto">
         <Headline title={group.title} subtitle={group.subtitle} tagline="Workshops & sessions" />
+        {group.links && group.links.length > 0 && (
+          <div class="mb-6 flex flex-wrap gap-4">
+            {group.links.map((link) => (
+              <a
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.text}
+                <Icon name="tabler:arrow-up-right" class="h-4 w-4" />
+              </a>
+            ))}
+          </div>
+        )}
         <ul class="grid gap-4 md:grid-cols-2 list-none">
           {group.items.map((item) => (
             <li class="rounded-lg border border-gray-300 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
